@@ -49,7 +49,7 @@ export const VARIABLE_COLORS: Record<string, string> = {
   bearing_temp: "#fb7185",
   vibration: "#fbbf24",
   tool_wear: "#f97316",
-  // The simulated cloud service (Phase 7, task C5).
+  // The simulated cloud service.
   request_rate: "#94a3b8",
   cache_hit_rate: "#22d3ee",
   replica_count: "#2dd4bf",

@@ -354,7 +354,7 @@ export interface SimStatus {
   active_faults: string[];
   interventions: Record<string, number>;
   drift_state: string;
-  /** The simulated domain of this session: "cnc" (the spindle) or "cloud" (Phase 7, task C5). */
+  /** The simulated domain of this session: "cnc" (the spindle) or "cloud". */
   domain?: string;
   data_source?: DataSourceInfo;
   simulated?: boolean;
@@ -820,7 +820,7 @@ export interface AssistantStatus {
   note: string;
 }
 
-/** A simulated domain the same engine, optimizer and UI run on (Phase 7, task C5). */
+/** A simulated domain the same engine, optimizer and UI run on. */
 export interface DomainInfo {
   name: string;
   label: string;

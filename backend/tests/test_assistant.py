@@ -1,4 +1,4 @@
-"""Ask the Twin (Phase 7, task C3): grounded answers, template fallback, and the rate limit."""
+"""Ask the Twin: grounded answers, template fallback, and the rate limit."""
 
 import asyncio
 import json

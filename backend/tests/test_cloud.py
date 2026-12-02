@@ -1,4 +1,4 @@
-"""The second domain (Phase 7, task C5): the cloud simulator, its domain spec, the twin on it, and the API switch."""
+"""The second domain: the cloud simulator, its domain spec, the twin on it, and the API switch."""
 
 import json
 import warnings

@@ -1,4 +1,4 @@
-"""Tests for the Phase 3 intelligence layer: optimizer, baseline, benchmark, drift detection."""
+"""Tests for the intelligence layer: optimizer, baseline, benchmark, drift detection."""
 
 import json
 import warnings

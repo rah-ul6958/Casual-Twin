@@ -99,7 +99,7 @@ REGIME_BREAK_EVENTS: tuple[str, ...] = ("tool_change", "maintenance")
 MACHINE_RUNNING_COLUMN = "machine_running"
 
 # ---------------------------------------------------------------------------
-# Causal engine (Phase 2)
+# Causal engine
 # ---------------------------------------------------------------------------
 # Discovery
 DISCOVERY_WINDOW_STEPS = 3000  # PCMCI runs on the most recent window
@@ -113,7 +113,7 @@ DISCOVERY_N_JOBS = 5  # parallel worker processes for PCMCI (one per target vari
 ROBUST_OUTLIER_Z = 6.0
 ROBUST_MAX_OUTLIER_SHARE = 0.05
 
-# Natural experiments (Phase 7, task C1): operator setpoint changes used as interventions.
+# Natural experiments: operator setpoint changes used as interventions.
 NATURAL_EXPERIMENT_PRE_STEPS = 10  # steps before a change used to fit each variable's trend
 NATURAL_EXPERIMENT_POST_STEPS = 6  # the effect is measured 1 to this many steps after the change
 NATURAL_EXPERIMENT_CHANGE_Z = 4.0  # a lever step larger than this many robust sds is a setpoint change
@@ -130,10 +130,10 @@ NATURAL_EXPERIMENT_BLOCKING_EVENTS: tuple[str, ...] = (
     "shift_change",
 )
 # Failure model (binary, rare): uses a longer history than the PCMCI window, because a
-# 3,000-step window holds too few failures (measured in the Phase 1 report).
+# 3,000-step window holds too few failures (measured during development).
 FAILURE_HISTORY_MAX_STEPS = 100_000
 FAILURE_MIN_EVENTS = 15  # below this the failure model is not fitted (reported, not guessed)
-# Failure model on the discovered causes (Phase 7, task B1): "linear" (logistic) or "spline" (logistic
+# Failure model on the discovered causes: "linear" (logistic) or "spline" (logistic
 # on cubic B-spline features of each cause, optionally with pairwise products). The spline settings
 # were chosen before any run and are not tuned on any judged result.
 FAILURE_MODEL_KIND = "linear"
@@ -171,7 +171,7 @@ WHATIF_ROLLOUTS = 200
 # uncertainty that comes from having seen only a limited number of failures.
 WHATIF_FAILURE_PARAMETER_UNCERTAINTY = True
 WHATIF_PARAMETER_STREAM = 7919  # separate random stream, so the noise draws are unchanged
-# Phase 7: every rollout also draws the linear equations' coefficients from their estimated
+# Every rollout also draws the linear equations' coefficients from their estimated
 # sampling distribution (Ridge covariance stored at fit time), on another separate random stream.
 WHATIF_EQUATION_PARAMETER_UNCERTAINTY = True
 WHATIF_EQUATION_PARAMETER_STREAM = 7927  # separate from the noise and failure-model streams
@@ -238,7 +238,7 @@ class SimulatorConfig:
     current_process_noise: float = 0.6
     # Sensor noise is kept small relative to process noise on purpose: large reading
     # noise on an autocorrelated variable makes older lags look informative and creates
-    # spurious lagged edges for causal discovery (measured in the Phase 1 report).
+    # spurious lagged edges for causal discovery (measured during development).
     current_sensor_noise: float = 0.05
 
     # --- coolant temperature: Newton cooling toward ambient + heat rise - flow cooling ---
@@ -311,7 +311,7 @@ SCENARIO_SEEDS: dict[str, int] = {
 
 
 # ---------------------------------------------------------------------------
-# Intelligence layer (Phase 3). All costs are ILLUSTRATIVE "cost units", not money.
+# Intelligence layer. All costs are ILLUSTRATIVE "cost units", not money.
 # ---------------------------------------------------------------------------
 @dataclass(frozen=True)
 class LeverCost:
@@ -348,14 +348,14 @@ OPTIMIZER_FINAL_SEED = 22  # finalists are re-checked with independent noise (av
 OPTIMIZER_PLANNING_MARGIN = 0.8
 # How an option qualifies as reaching the target:
 #   "confidence": at least OPTIMIZER_REQUIRED_CONFIDENCE of its rollouts end at or below the target risk;
-#   "margin": its mean predicted risk is at or below target * OPTIMIZER_PLANNING_MARGIN (the Phase 3 rule).
-# Phase 7 kept "margin" because the confidence rule reached the target less often in the benchmark; the measured
-# comparison is in data/selection_rule_comparison.json (scripts/compare_selection_rules.py) and docs/phase_7_report.md.
+#   "margin": its mean predicted risk is at or below target * OPTIMIZER_PLANNING_MARGIN (the original rule).
+# "margin" is kept because the confidence rule reached the target less often in the benchmark; the measured
+# comparison is in data/selection_rule_comparison.json (scripts/compare_selection_rules.py).
 OPTIMIZER_SELECTION_RULE = "margin"
 OPTIMIZER_SELECTION_RULES = ("confidence", "margin")
 OPTIMIZER_REQUIRED_CONFIDENCE = 0.8  # chosen before any benchmark run; not tuned on the benchmark cases
 INEFFECTIVE_RISK_REDUCTION = 0.01  # best risk reduction below this: the lever is "ineffective"
-# "Act by" (Phase 7, task C2): the recommended action is re-evaluated started this many steps later, then twice
+# "Act by": the recommended action is re-evaluated started this many steps later, then twice
 # as many, and so on up to the horizon; the deadline is the last start that still meets the target.
 ACT_BY_STEP_DELAY = 3
 
@@ -438,13 +438,13 @@ ACTIVITY_LOG_MAX_ENTRIES = 5000
 ACTIVITY_LOG_MAX_ROUTINE_ENTRIES = 500
 
 # ---------------------------------------------------------------------------
-# Deployment and API safety (Phase 5)
+# Deployment and API safety
 # ---------------------------------------------------------------------------
 # Environment variables read at start-up (documented in backend/.env.example).
 CORS_ORIGIN_REGEX_ENV = "CAUSALTWIN_CORS_ORIGIN_REGEX"  # for example https://.*\.vercel\.app
 DISCOVERY_JOBS_ENV = "CAUSALTWIN_DISCOVERY_JOBS"  # discovery worker processes; 1 saves memory on small servers
 ALLOW_BENCHMARK_RUN_ENV = "CAUSALTWIN_ALLOW_BENCHMARK_RUN"  # "0" disables POST /benchmark/run (public demos)
-# "Ask the Twin" (Phase 7, task C3): an optional language model (Groq, OpenAI-compatible chat API) that answers
+# "Ask the Twin": an optional language model (Groq, OpenAI-compatible chat API) that answers
 # only by calling the twin's own functions. Without both environment variables it is off, and template answers
 # built from the same functions are used instead; nothing is then sent anywhere.
 ASSISTANT_API_KEY_ENV = "GROQ_API_KEY"
@@ -519,7 +519,7 @@ SESSION_EVICT_AFTER_SECONDS = 30.0  # when all slots are taken, one unwatched th
 SESSION_JANITOR_SECONDS = 30.0  # how often idle simulations are looked for
 
 # ---------------------------------------------------------------------------
-# Second domain (Phase 7, task C5): a simulated cloud service with a known causal graph
+# Second domain: a simulated cloud service with a known causal graph
 # ---------------------------------------------------------------------------
 # The same engine, optimizer and UI run on either domain; each viewer's session picks one.
 DOMAIN_NAMES: tuple[str, ...] = ("cnc", "cloud")
@@ -607,7 +607,7 @@ class CloudSimulatorConfig:
     error_per_latency: float = 0.01  # % per ms
     # Independent error sources (failing dependencies, bad releases). At 0.05 the error rate was almost a
     # lagged copy of latency, and its effect on outages could not be told apart from the collinear mediators
-    # (found on 2 of 5 tuning seeds; see the Phase 7 report, task C5).
+    # (found on 2 of 5 tuning seeds).
     error_process_noise: float = 0.12
     error_sensor_noise: float = 0.002
 

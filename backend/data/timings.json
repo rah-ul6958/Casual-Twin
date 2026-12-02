@@ -6,7 +6,7 @@
     "logical_cpus": 16,
     "python": "3.11.18"
   },
-  "note": "Laptop timings vary up to about 3x with CPU throttling (see the Phase 2 report).",
+  "note": "Laptop timings vary up to about 3x with CPU throttling.",
   "operations": [
     {
       "key": "simulate",

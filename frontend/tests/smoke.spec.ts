@@ -183,7 +183,7 @@ test("ask the twin answers from its own tools and shows how", async ({ page }) =
 });
 
 test("the domain selector runs the same twin on a simulated cloud service", async ({ page }) => {
-  // Phase 7, task C5: the same engine, optimizer and UI on a second domain, switched from the top bar.
+  // The same engine, optimizer and UI on a second domain, switched from the top bar.
   const errors = await open(page, "/control");
   const cloud = page.getByTestId("domain-toggle").getByRole("button", { name: "Cloud service" });
   await cloud.click();

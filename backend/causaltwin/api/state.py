@@ -5,7 +5,7 @@ here: the trained models, the runtime settings, the limit on heavy computations,
 benchmark job. `live`, `demo`, `hub` and `demo_lock` point at the shared session, which is
 what requests without a session id (scripts, health checks, tests) use.
 
-Trained models exist per domain (Phase 7, task C5): the spindle's are passed in at start-up; the
+Trained models exist per domain: the spindle's are passed in at start-up; the
 cloud service's are loaded from their cache (or trained) the first time a viewer switches to it.
 """
 

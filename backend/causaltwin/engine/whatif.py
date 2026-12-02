@@ -6,7 +6,7 @@ Choices (shown to users in the "How was this computed?" drawer):
 - Exogenous variables that are not intervened on (levers nobody touches, ambient
   temperature) follow a random walk built from their own historically observed one-step
   changes, clipped to their observed range ("random_walk"), or stay at their last value
-  ("constant", the default). Measured on the Phase 3 benchmark situations, constant is well
+  ("constant", the default). Measured on the benchmark situations, constant is well
   calibrated, while the random walk drifts levers too far (operator adjustments revert to a
   setpoint instead of accumulating) and, clipped at range edges, invents optimism.
 - Noise is resampled from each equation's own fitted residuals (empirical distribution),
@@ -17,7 +17,7 @@ Choices (shown to users in the "How was this computed?" drawer):
   of failures), so every rollout draws its own coefficients from their estimated sampling
   distribution. The risk and its interval include this; uncertainty in the linear
   equations' coefficients is not included.
-- Phase 7: with WHATIF_EQUATION_PARAMETER_UNCERTAINTY (the default), every rollout also draws
+- With WHATIF_EQUATION_PARAMETER_UNCERTAINTY (the default), every rollout also draws
   each linear equation's intercept and coefficients from their estimated sampling distribution
   (the Ridge covariance stored at fit time), on a random stream of its own, so the noise and the
   failure-model draws are unchanged. The risk and its interval then include this as well.
@@ -162,7 +162,7 @@ def _equation_parameters(model: CausalModel, seed: int, n_rollouts: int) -> dict
     for name in sorted(model.equations):
         equation = model.equations[name]
         point = np.concatenate([[equation.intercept], equation.coefficients])
-        covariance = getattr(equation, "covariance", None)  # models pickled before Phase 7 have none
+        covariance = getattr(equation, "covariance", None)  # models pickled by older versions have none
         if covariance is None or covariance.shape != (point.size, point.size):
             continue
         parameters[name] = rng.multivariate_normal(point, covariance, size=n_rollouts, method="eigh")

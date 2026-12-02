@@ -1,4 +1,4 @@
-""" "Ask the Twin": a grounded assistant that answers only through the twin's own functions (task C3).
+""" "Ask the Twin": a grounded assistant that answers only through the twin's own functions.
 
 - **Tools.** The assistant can call: the current state, the causal graph, root cause, a what-if, the
   recommendation, the evidence for one edge (including the natural-experiment evidence), and the
@@ -72,7 +72,7 @@ LEVER_WORDS = {
     "lube": "lube_rate",
     "lubrication": "lube_rate",
     "lubricant": "lube_rate",
-    # The cloud service's levers (Phase 7, task C5); only the session's own levers are matched.
+    # The cloud service's levers; only the session's own levers are matched.
     "cache": "cache_hit_rate",
     "replica": "replica_count",
     "capacity": "replica_count",

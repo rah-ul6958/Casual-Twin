@@ -5,7 +5,7 @@ Every number in these tables is read from a file that code produced:
     data/drift_results.json       scripts/run_benchmark.py --drift
     data/validation_results.json  scripts/run_validation.py
     data/timings.json             scripts/measure_timings.py
-    data/cloud_results.json       scripts/run_cloud.py (the second domain, Phase 7 task C5)
+    data/cloud_results.json       scripts/run_cloud.py (the second domain)
 
 Usage (from backend/):
     python scripts/update_readme_results.py           # rewrite the generated blocks
@@ -44,7 +44,6 @@ LOAD_TEST_PATH = DATA_DIR / "load_test.json"
 TARGET_FILES = [
     REPOSITORY_DIR / "README.md",
     REPOSITORY_DIR / "docs" / "SLIDES_OUTLINE.md",
-    REPOSITORY_DIR / "docs" / "JUDGE_QA.md",
     REPOSITORY_DIR / "docs" / "FINAL_AUDIT.md",
     REPOSITORY_DIR / "docs" / "DEMO_SCRIPT.md",
 ]
@@ -192,7 +191,7 @@ def quote_block(results: dict[str, dict[str, Any]]) -> str:
 def benchmark_block(results: dict[str, dict[str, Any]]) -> str:
     """The Correlation Trap benchmark: both methods, every summary metric, wins and losses.
 
-    Since Phase 7: CausalTwin against all three baselines, the main (strongest) baseline first.
+    CausalTwin against all three baselines, the main (strongest) baseline first.
     """
     benchmark = results["benchmark"]
     summary = benchmark["summary"]

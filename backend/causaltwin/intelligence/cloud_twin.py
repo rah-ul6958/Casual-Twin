@@ -1,4 +1,4 @@
-"""The second domain end to end (Phase 7, task C5): the cloud service twin, its graph recovery and a
+"""The second domain end to end: the cloud service twin, its graph recovery and a
 smaller benchmark.
 
 Nothing in the engine, the optimizer or the baseline was changed for this domain. The engine is fitted

@@ -1,4 +1,4 @@
-"""One-click incident report (Phase 7, task C4): Markdown and PDF from a risk or confirmed drift alert.
+"""One-click incident report: Markdown and PDF from a risk or confirmed drift alert.
 
 The report rebuilds the twin's analysis as of the alert: the live buffer's rows up to the alert step
 give the machine state, the root cause and the recommendation (computed now with the current twin; the

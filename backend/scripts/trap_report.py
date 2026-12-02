@@ -1,4 +1,4 @@
-"""Print the Correlation Trap evidence and simulator timings used in the phase report.
+"""Print the Correlation Trap evidence and simulator timings used in the documentation.
 
 Usage (from the backend folder):  python scripts/trap_report.py
 

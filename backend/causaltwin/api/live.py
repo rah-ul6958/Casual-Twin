@@ -17,7 +17,7 @@ Every viewer can have its own loop (see sessions.py). The trained models are sha
 loops: each loop works on its own deep copy of the engine, and the baseline's SHAP explainer
 is used one call at a time across all loops.
 
-Each loop simulates one domain (Phase 7, task C5): the CNC spindle by default, or the cloud service.
+Each loop simulates one domain: the CNC spindle by default, or the cloud service.
 Switching the domain gives the loop that domain's simulator and trained models and starts a fresh run.
 The guided demo is written for the spindle, so it is available only there.
 """

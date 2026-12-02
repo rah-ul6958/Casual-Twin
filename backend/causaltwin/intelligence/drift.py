@@ -65,7 +65,7 @@ class SimulatorStepper:
     ) -> None:
         """Start reading events from the simulator's current position.
 
-        `variables` and `description` default to the spindle's; the cloud service passes its own (task C5).
+        `variables` and `description` default to the spindle's; the cloud service passes its own.
         """
         self.simulator = simulator
         self.variables = variables

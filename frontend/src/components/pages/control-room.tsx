@@ -238,7 +238,7 @@ function ControlTakeaway({ target }: { target: number | undefined }) {
   );
 }
 
-/** Readings of the simulated cloud service along a request's path (Phase 7, task C5). */
+/** Readings of the simulated cloud service along a request's path. */
 const SERVICE_PATH: { label: string; variables: string[] }[] = [
   { label: "Requests in", variables: ["request_rate"] },
   { label: "Cache", variables: ["cache_hit_rate"] },

@@ -1,4 +1,4 @@
-"""Tests for the Phase 2 causal engine (discovery, confidence, model, what-if, root cause, tabular mode)."""
+"""Tests for the causal engine (discovery, confidence, model, what-if, root cause, tabular mode)."""
 
 import time
 import warnings

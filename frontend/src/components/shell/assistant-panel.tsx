@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * "Ask the Twin": a chat panel whose answers come only from the twin's own functions (task C3). Every
+ * "Ask the Twin": a chat panel whose answers come only from the twin's own functions. Every
  * answer shows where it came from (a language model, or a fixed template) and, under "How I got this",
  * each tool call with its result. The backend withholds model answers containing numbers no tool returned.
  */
@@ -23,7 +23,7 @@ const SUGGESTIONS = [
   "What should I do?",
   "How did the benchmark go?",
 ];
-// The same questions for the simulated cloud service (Phase 7, task C5).
+// The same questions for the simulated cloud service.
 const CLOUD_SUGGESTIONS = [
   "Why is risk rising?",
   "What if I add replicas by 20%?",

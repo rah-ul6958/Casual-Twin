@@ -177,7 +177,7 @@ class SimStatus(BaseModel):
     active_faults: list[str]
     interventions: dict[str, float]
     drift_state: str
-    domain: str = "cnc"  # the simulated domain of this session (Phase 7, task C5)
+    domain: str = "cnc"  # the simulated domain of this session
     data_source: dict[str, Any] = Field(default_factory=dict)  # kind, description, has_simulator, simulated
     simulated: bool = True
     session: SessionStatus | None = None
@@ -209,5 +209,5 @@ class ByodResponse(BaseModel):
     mode: Literal["time_series", "tabular"]
     notes: list[str]
     provenance: Provenance
-    # Time series with control columns: their step changes used as natural experiments (task C1).
+    # Time series with control columns: their step changes used as natural experiments.
     interventional_evidence: InterventionalEvidence | None = None

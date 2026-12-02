@@ -1,4 +1,4 @@
-"""Natural experiments (Phase 7, task C1): setpoint changes as interventions, checked against the graph."""
+"""Natural experiments: setpoint changes as interventions, checked against the graph."""
 
 import warnings
 from typing import Any, cast

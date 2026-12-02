@@ -44,7 +44,7 @@ def main() -> None:
     start = time.perf_counter()
     models = train_models()
     print(f"Models ready ({models.details.get('rows')} training rows) in {time.perf_counter() - start:.1f} s")
-    cloud = train_cloud_models()  # the second domain (Phase 7, task C5), so the first switch to it is quick
+    cloud = train_cloud_models()  # the second domain, so the first switch to it is quick
     print(f"Cloud service models ready ({cloud.details.get('rows')} training rows)")
     already_run: set[str] = set()
     for path, command in PRODUCERS:

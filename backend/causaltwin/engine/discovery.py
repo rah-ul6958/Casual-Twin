@@ -6,8 +6,8 @@ PCMCI has two stages: a condition-selection stage (PC1) that prunes candidate pa
 and the MCI test of every link given the selected conditions. On this machine the PC1
 stage removed true parents: motor_current is almost a deterministic function of load
 and speed, so in some intermediate condition sets it looked redundant and was dropped,
-which then produced a false load_pct -> bearing_temp edge (measured in the Phase 2
-report). We therefore run tigramite's MCI stage with the FULL candidate set (every
+which then produced a false load_pct -> bearing_temp edge (measured during development).
+We therefore run tigramite's MCI stage with the FULL candidate set (every
 variable at lags 1..tau_max) as conditions for each target, which equals PCMCI with
 pc_alpha = 1 and no parents-of-cause conditions (max_conds_px = 0). With a few
 thousand samples and about 30 candidates this test is well powered.

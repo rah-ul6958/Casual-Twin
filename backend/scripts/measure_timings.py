@@ -39,7 +39,7 @@ TIMINGS_PATH = DATA_DIR / "timings.json"
 SIMULATION_STEPS = 20_000
 SIMULATION_SEED = 99
 REPEATS = {"simulate": 3, "discovery": 3, "what_if": 20, "recommend": 5, "baseline_fit": 2}
-CLOUD_TIMING_STEPS = 1500  # steps into the cloud service's cache_degradation scenario before timing (task C5)
+CLOUD_TIMING_STEPS = 1500  # steps into the cloud service's cache_degradation scenario before timing
 
 
 def _time_runs(function: Callable[[], Any], repeats: int) -> list[float]:
@@ -112,7 +112,7 @@ def _cloud_loop(models: TrainedModels) -> LiveLoop:
 
 
 def _measure_cloud(include_check: bool) -> list[dict[str, Any]]:
-    """The second domain (Phase 7, task C5): the same budgets on the cloud service."""
+    """The second domain: the same budgets on the cloud service."""
     cloud_models = train_cloud_models()
     live = _cloud_loop(cloud_models)
     history = live.history()
@@ -203,7 +203,7 @@ def main() -> None:
             "logical_cpus": os.cpu_count(),
             "python": platform.python_version(),
         },
-        "note": "Laptop timings vary up to about 3x with CPU throttling (see the Phase 2 report).",
+        "note": "Laptop timings vary up to about 3x with CPU throttling.",
         "operations": operations,
     }
     TIMINGS_PATH.write_bytes((json.dumps(results, indent=2) + "\n").encode("utf-8"))  # LF line endings on every OS

@@ -1,4 +1,4 @@
-"""The simulated domains the same engine, optimizer and UI run on (Phase 7, task C5).
+"""The simulated domains the same engine, optimizer and UI run on.
 
 A domain bundles what differs between the CNC spindle and the cloud service: the variables and
 their units, the control levers with their allowed ranges and illustrative costs, an optional

@@ -44,7 +44,7 @@ class MinimumEffectiveChange(BaseModel):
 
 
 class ActBy(BaseModel):
-    """How long the recommended action can wait and still meet the target (task C2)."""
+    """How long the recommended action can wait and still meet the target."""
 
     delays_steps: list[int]  # the action started this many steps into the horizon
     risks: list[float]  # predicted risk of a failure within the horizon from now, per delay
@@ -74,7 +74,7 @@ class DoseCurve(BaseModel):
 
 
 class DoseResponse(BaseModel):
-    """Predicted risk against the percent change of every lever at the current state (task C2)."""
+    """Predicted risk against the percent change of every lever at the current state."""
 
     target_risk: float
     baseline_risk: float  # no change

@@ -515,7 +515,7 @@ export function Benchmark() {
           <Panel index={5} title="Every case" subtitle={`Green: reached the target. Amber row: CausalTwin missed the target. Red row: ${mainLabel.split(":")[0]} left a lower true risk.`} className="col-span-full">
             <CaseTable results={data} />
           </Panel>
-          <Panel index={6} expert title="Graph recovery (Phase 2 validation)" subtitle="Discovered graph versus the simulator's true graph" className="col-span-full">
+          <Panel index={6} expert title="Graph recovery (validation)" subtitle="Discovered graph versus the simulator's true graph" className="col-span-full">
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               <MetricsGrid metrics={data.graph_recovery.graph_recovery_with_failure} label="Including the two failure edges" />
               <MetricsGrid metrics={data.graph_recovery.graph_recovery_without_failure} label="Between sensors and levers only" />
@@ -626,7 +626,7 @@ export function Benchmark() {
   );
 }
 
-/** The second domain (Phase 7, task C5): the same engine and optimizer on the simulated cloud service. */
+/** The second domain: the same engine and optimizer on the simulated cloud service. */
 function CloudSection() {
   const cloud = useApi(() => api.cloudResults(), "cloud-results");
   const data = cloud.data;

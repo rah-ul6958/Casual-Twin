@@ -1,4 +1,4 @@
-"""A simulated cloud service with a KNOWN causal structure: the second domain (Phase 7, task C5).
+"""A simulated cloud service with a KNOWN causal structure: the second domain.
 
 The chain is the one an on-call engineer reasons about:
 

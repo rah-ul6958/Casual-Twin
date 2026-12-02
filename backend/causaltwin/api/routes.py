@@ -2,7 +2,7 @@
 
 Live routes work on the viewer's own simulation (its session, attached to the request by the
 session middleware in app.py); see causaltwin/api/sessions.py. Each session simulates one domain
-(the CNC spindle or the cloud service, Phase 7 task C5); levers, faults, scenarios and the true graph
+(the CNC spindle or the cloud service); levers, faults, scenarios and the true graph
 follow that domain.
 """
 
@@ -749,7 +749,7 @@ async def benchmark_run(
 
 @router.get("/validation")
 def validation(request: Request) -> dict[str, Any]:
-    """Phase 2 validation results against simulator ground truth."""
+    """Validation results against simulator ground truth."""
     _state(request)
     if not VALIDATION_RESULTS_PATH.exists():
         raise HTTPException(status_code=404, detail="No validation results; run scripts/run_validation.py")

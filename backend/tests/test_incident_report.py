@@ -1,4 +1,4 @@
-"""Incident report (Phase 7, task C4): the PDF renderer and which alerts can be reported."""
+"""Incident report: the PDF renderer and which alerts can be reported."""
 
 from causaltwin.api.incident_report import markdown_to_pdf, reportable
 

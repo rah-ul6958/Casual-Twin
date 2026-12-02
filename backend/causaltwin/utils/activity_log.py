@@ -1,7 +1,7 @@
 """Structured activity logger.
 
 Every pipeline step records one entry: timestamp, step name, duration in ms, a short
-message, and an optional details dict. Later phases stream these entries to the UI,
+message, and an optional details dict. The API streams these entries to the UI,
 so the format is a small Pydantic model that serializes cleanly to JSON.
 
 Each viewer has its own live simulation (a "session"). Entries written while working for a

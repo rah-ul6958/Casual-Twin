@@ -1,6 +1,6 @@
 """Train (or load from cache) the models the API, benchmark and tests share.
 
-Training data: the Phase 2 validation dataset (one continuous simulator run cycling
+Training data: the validation dataset (one continuous simulator run cycling
 normal and stressed scenarios). The cache is keyed by a fingerprint of every source file
 that affects training, so editing the simulator, engine or baseline retrains it.
 """

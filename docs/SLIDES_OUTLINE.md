@@ -52,7 +52,7 @@ copy them from here rather than typing them. Label anything from the simulator a
 | Baseline XGBoost training | 290 ms | 310 ms | 10.00 s | yes |
 | Full benchmark (30 cases) | 13.58 s | 13.58 s | 60.00 s | yes |
 
-Measured on Linux (16 logical CPUs, Python 3.11.18) by `scripts/measure_timings.py`. Laptop timings vary up to about 3x with CPU throttling (see the Phase 2 report).
+Measured on Linux (16 logical CPUs, Python 3.11.18) by `scripts/measure_timings.py`. Laptop timings vary up to about 3x with CPU throttling.
 <!-- results:timings:end -->
 
 ## Slide 4. Live demo
@@ -62,6 +62,9 @@ Measured on Linux (16 logical CPUs, Python 3.11.18) by `scripts/measure_timings.
 - **Visual:** switch to the live app (script: `docs/DEMO_SCRIPT.md`). Fallback: screenshots
   `09-demo-risk-rises.png` to `13-demo-new-recommendation.png`.
 - **Numbers:** read live from the screen; they are deterministic for the demo seed.
+- **If time allows:** one click on the risk alert exports an incident report (PDF) with the causal
+  path, the recommendation, the alternatives and, after the fix, predicted versus observed. Mention
+  it in one sentence; it is what a maintenance team would file.
 
 ## Slide 5. Proof: benchmark and validation
 
@@ -69,7 +72,7 @@ Measured on Linux (16 logical CPUs, Python 3.11.18) by `scripts/measure_timings.
   far more often than the strongest predictive baseline we could build (B3: XGBoost scoring the very same
   candidate actions), and the losses are reported too. The predictive baselines sometimes said "no
   action needed" while the risk was high, or made things worse than doing nothing; CausalTwin never did.
-  Have the answer to "Is your baseline a straw man?" ready from `docs/JUDGE_QA.md`.
+  Have the answer to "Is your baseline a straw man?" ready: the README's benchmark section compares all three baselines and explains why B3 is the strongest fair one.
 - **Visual:** `06-benchmark.png`; a bar chart of the success rates below; the graph-recovery table.
 - **Numbers:**
 
@@ -139,8 +142,14 @@ Trap check: discovered failure causes bearing_temp, tool_wear; vibration is not 
   mechanism, but its linear failure model advised poorly on threshold-type failures: say so. Many-machine
   scaling is designed, not built; one server handled 50 simultaneous viewers, and every browser tab gets
   its own live simulation (up to a CPU-bound limit; later viewers share one).
+- **Also (generality):** the brief names cloud infrastructure next to manufacturing. The same engine,
+  unchanged, runs on a simulated web service (request rate -> CPU -> queue -> latency -> errors ->
+  outage, with cache and replica levers and log volume as the symptom), switched from the top bar.
+  Say that its first version failed (the outage cause was not found) and was fixed in the simulator,
+  not by tuning the method; the README explains it.
 - **Visual:** `08-data.png` (upload panel); a simple diagram: machine -> MTConnect/OPC UA/MQTT ->
-  connector -> one twin per machine -> alerts and advice.
+  connector -> one twin per machine -> alerts and advice; `15-cloud-control-room.png` for the second
+  domain.
 - **Numbers:** the AI4I comparison and the load test from the README ("Third-party data", "Many
   simultaneous viewers"), and drift detection (how quickly a changed machine is noticed):
 
@@ -162,11 +171,28 @@ Each fault is injected at step 3,000 of an otherwise normal run (1 step = 10 s).
 Fault-free runs: 60,000 steps, 5 suspected alarms, 0 wrongly confirmed structural changes. Rewiring waits for 600 post-change steps of data before re-discovery.
 <!-- results:drift:end -->
 
+The second domain (cloud service), for the generality point:
+
+<!-- results:cloud:start -->
+| 12 high-risk moments | CausalTwin | B3: predict-then-optimize |
+|---|---|---|
+| Reached the target (true risk <= 10%) | 9 / 12 | 3 / 12 |
+| Mean true risk after the action | 10.3% | 15.2% |
+| Mean cost (illustrative) | 11.1 | 5.9 |
+| Worse than doing nothing | 0 | 1 |
+| Did nothing while the true risk was above the target | 0 | 1 |
+
+Head to head against B3: CausalTwin left the lower true risk in 10 cases, B3 in 0, 2 ties. CausalTwin missed the target in 3 cases; in 2 of them it predicted the miss itself (no evaluated option reached the target); in 1 (case 11, cache_degradation) it predicted success but a fault it had not seen made it wrong. The twin's 90% interval held the true risk after its action in 92% of cases.
+
+Graph recovery on 60,000 training steps (172 outages): 9 of 9 true edges found, precision 1.00, lag accuracy 1.00. Discovered outage causes: error_rate; log_volume is listed as a symptom, not a cause (halving it changes the predicted risk by +0.0 points). Seeds: simulator constants checked on 3901 only, twin trained on 3101, cases from 9100 on. Only B3 runs here (B1 and B2 need a spindle-specific feature-to-action mapping). Produced by `scripts/run_cloud.py`.
+<!-- results:cloud:end -->
+
 ## Slide 7. Impact and next steps
 
 - **Key message:** Small and medium manufacturers get experiment-free answers to "why" and "what to
   change", with evidence they can check.
 - **Next steps (honest):** validate on a real machine's data with its engineers; a live MTConnect/OPC UA
-  connector; non-linear effects and hidden-confounder checks; one twin per machine at factory scale.
+  connector; non-linear effects and hidden-confounder checks; one twin per machine at factory scale;
+  the cloud-service twin on real service telemetry.
 - **Numbers:** repeat the two headline numbers; nothing new. Any market or downtime statistic needs a
   real, linked source; otherwise leave it out.

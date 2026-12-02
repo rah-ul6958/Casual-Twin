@@ -20,7 +20,8 @@ which is generated from the result files.
 
 1. Wake the backend: open `BACKEND_URL/health` and wait for `"status":"ok"` (see docs/DEPLOYMENT.md).
    If you run locally, start `docker compose up` instead.
-2. Open the app, check that the top bar shows the green **Live** indicator.
+2. Open the app, check that the top bar shows the green **Live** indicator and that the domain selector
+   shows **CNC spindle** (the guided demo is written for the spindle).
 3. Browser full screen (F11), zoom 100% (110% on a large projector), notifications off.
 4. Open the **Control Room**. Keep the Guided demo panel closed until you start.
 
@@ -49,6 +50,19 @@ If you have extra time: on the **Graph Explorer**, click **Correlation**, then *
 correlation, vibration looks like the strongest warning sign. With causation, it has no arrow into
 failure. It is a symptom." That is the Correlation Trap in one click.
 
+More extras, in order of value, each about 20 seconds:
+
+1. **Incident report** (after the demo, Control Room, alert feed). Click **PDF** on the risk alert. "One
+   click turns an alert into a report an engineer can file: the machine state, the causal path, the
+   recommendation and its deadline, the alternatives, how sure the twin is, and, because we applied the
+   fix, what it predicted against what then happened." Scroll to "After the action: predicted versus
+   observed" and read the two numbers.
+2. **A second domain** (top bar: **Cloud service**; the page reloads with a fresh simulation). "The same
+   engine, unchanged, on a simulated web service: traffic, CPU, queue, latency, errors, outages. It
+   finds that log volume moves with outages but causes none, just as vibration on the spindle." Show the
+   Control Room's request path, then the **Benchmark** page's "Second domain" section and read its
+   numbers from the screen. Switch back to **CNC spindle** afterwards.
+
 ## The 30-second version
 
 1. (Graph Explorer, Correlation view) "Standard AI sees that vibration goes with failure."
@@ -65,6 +79,7 @@ failure. It is a symptom." That is the Correlation Trap in one click.
 | The laptop cannot run Docker | `cd backend && uvicorn causaltwin.api.app:app --port 8000` and `cd frontend && npm run start` (after `npm run build`, which works offline: the fonts are committed under `frontend/src/fonts/`). |
 | Nothing runs | Play the recorded backup video, then walk through the screenshots in `docs/screenshots/`. |
 | A beat shows an error | Press **Next beat** again; a failed beat is retried, not skipped. **Restart** replays the story from the start. |
+| The **Guided demo** button is greyed out | The domain selector is on **Cloud service**: switch it to **CNC spindle** (the page reloads), then start the demo. |
 
 ## Recording the backup video
 
@@ -81,3 +96,5 @@ failure. It is a symptom." That is the Correlation Trap in one click.
 - [ ] Upload (unlisted), then put the link in README.md where it says `[video link: ...]`.
 - [ ] Optional: export a 10-second GIF of beats 6 and 7 (the graph rewiring) for the README's GIF
       placeholder.
+- [ ] Only if the video's time limit allows: add the two extras above (incident report, cloud service)
+      after the main story, never instead of it.

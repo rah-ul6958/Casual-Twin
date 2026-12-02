@@ -2,7 +2,7 @@
 
 Usage (from the backend folder):  python scripts/identifiability_check.py [--pc-alpha 0.2]
 
-This is a Phase 1 check of the SIMULATOR, not the Phase 2 engine. It runs PCMCI with
+This is a check of the SIMULATOR, not the engine. It runs PCMCI with
 ParCorr (tau_max = 3, final alpha = 0.01) on the last 3,000 steps of each scenario and
 scores the discovered cross edges against the true graph (failure edges and self-lags
 excluded). Stopped-machine rows and tool-reset rows are masked, because they are regime

@@ -54,7 +54,7 @@ The six outputs required by the brief, where to see them, and where the code liv
 | What-if simulator | What-If Lab (`POST /whatif`) | `engine/whatif.py` |
 | Intervention recommendation engine (smallest change that prevents failure) | Advisor (`GET /recommend`, `POST /apply`) | `intelligence/optimizer.py` |
 | Confidence and explanation layer | Every page: "How was this computed?" drawers, confidence bars, root-cause paths, model cards | `engine/confidence.py`, `engine/root_cause.py`, `provenance` blocks in `api/schemas.py`, `frontend/src/components/transparency/` |
-| Demonstration on a simulated dataset | Guided demo (top bar), Benchmark page | `simulator/`, `api/live.py` (`DemoScript`), `intelligence/benchmark.py` |
+| Demonstration on a simulated dataset | Guided demo (top bar), Benchmark page; a second simulated domain, a cloud service (domain selector in the top bar) | `simulator/`, `api/live.py` (`DemoScript`), `intelligence/benchmark.py`, `domains.py`, `simulator/cloud.py` |
 
 The app opens in **Simple view**: each page starts with one plain-language sentence about what it shows
 (on the Control Room, what the live data means right now), and technical panels are folded behind
@@ -84,6 +84,22 @@ changes. A lever edge whose measured effect is significant with the sign the twi
 "verified by intervention" badge in the Graph Explorer, with an event-study chart in the edge drawer.
 This evidence does not depend on causal discovery at all. It also works on uploaded time series
 whose lever columns change in steps.
+
+**4. One-click incident report.** Every risk alert and confirmed drift alert in the Control Room has
+Markdown and PDF links. The report holds what a maintenance team would file: the time and machine
+state, the root-cause path, the symptoms, the recommendation with its "act within" deadline, the
+alternatives considered, the confidence breakdown, how it was computed (method, data window,
+parameters), the assumptions and, after an action, predicted versus observed: the predicted risk, the
+simulator's ground truth with the action in place, and whether a failure actually happened in the
+window. The first page says the data is simulated. (`backend/causaltwin/api/incident_report.py`,
+`GET /incident-report?alert=<id>&format=md|pdf`.)
+
+**5. One engine, two domains.** The domain selector in the top bar switches the viewer's own simulation
+between the CNC spindle and a simulated cloud service (traffic, CPU, queue, latency, errors, outages;
+cache and replica levers; log volume as the symptom). The causal engine and the optimizer are the same
+code: a domain is a description of its variables, levers, costs and simulator
+(`backend/causaltwin/domains.py`), and the structure is discovered from data. Results and the honest
+story of the first attempt are in [A second domain](#a-second-domain-a-simulated-cloud-service).
 
 ## Architecture
 
@@ -262,7 +278,7 @@ Fault-free runs: 60,000 steps, 5 suspected alarms, 0 wrongly confirmed structura
 | Baseline XGBoost training | 290 ms | 310 ms | 10.00 s | yes |
 | Full benchmark (30 cases) | 13.58 s | 13.58 s | 60.00 s | yes |
 
-Measured on Linux (16 logical CPUs, Python 3.11.18) by `scripts/measure_timings.py`. Laptop timings vary up to about 3x with CPU throttling (see the Phase 2 report).
+Measured on Linux (16 logical CPUs, Python 3.11.18) by `scripts/measure_timings.py`. Laptop timings vary up to about 3x with CPU throttling.
 <!-- results:timings:end -->
 
 ### Third-party data: the AI4I 2020 dataset
@@ -297,7 +313,7 @@ overtakes the tree-based baseline on power and overstrain failures (table above)
 tool-wear failures: those depend on tool wear itself, and on speed for heat dissipation, while the
 engine screens only sensors as direct failure causes, so wear and speed reach the failure model only
 through wear x torque and power. On the simulator the spline model reaches the target equally often but
-is worse calibrated, so the linear model stays the default there (Phase 7 report, Part B).
+is worse calibrated, so the linear model stays the default there.
 
 ### A second domain: a simulated cloud service
 
@@ -322,12 +338,15 @@ Head to head against B3: CausalTwin left the lower true risk in 10 cases, B3 in 
 Graph recovery on 60,000 training steps (172 outages): 9 of 9 true edges found, precision 1.00, lag accuracy 1.00. Discovered outage causes: error_rate; log_volume is listed as a symptom, not a cause (halving it changes the predicted risk by +0.0 points). Seeds: simulator constants checked on 3901 only, twin trained on 3101, cases from 9100 on. Only B3 runs here (B1 and B2 need a spindle-specific feature-to-action mapping). Produced by `scripts/run_cloud.py`.
 <!-- results:cloud:end -->
 
-The first attempt failed and is reported in the [Phase 7 report](docs/phase_7_report.md) (task C5): with
-the error rate almost a lagged copy of latency, the engine could not tell the outage's direct cause from
-its mediators on the training seed, so the twin's recommendations could not lower the risk. Giving the
-error rate independent sources, as real services have (failing dependencies, bad releases), fixed it; that
-change was chosen on separate tuning seeds, then the twin was retrained and the benchmark run once. The
-guided demo is written for the spindle and is only available there.
+The first attempt failed, and it is reported here. With the error rate almost a lagged copy of latency,
+the engine could not tell the outage's direct cause from its mediators: on the training seed error_rate
+had p = 0.014 against the 0.01 significance level, no outage cause was found, and the twin reached the
+target in 0 of 12 cases against 5 of 12 for B3. The engine's settings were not changed for this domain.
+On five separate tuning seeds the cause was found on 2 of 5; with twice the data on 4 of 5; with
+independent sources for the error rate (as real services have: failing dependencies, bad releases) on
+5 of 5. The last was kept, the twin retrained and the benchmark above run once. These first-attempt
+numbers come from that run, not from the current result file. The guided demo is written for the
+spindle and is only available there.
 
 ### Many simultaneous viewers
 
@@ -370,7 +389,7 @@ python scripts/update_readme_results.py   # rewrite the tables in README.md and 
 - **Stable structure within a window.** Discovery assumes the structure does not change inside the
   analysed window; drift detection handles changes between windows, with a 600-step delay to rewire.
 - **What-if holds untouched levers constant.** If an operator changes them during the horizon, the
-  prediction can be wrong; the Phase 2 report documents such a case.
+  prediction can be wrong; this was seen during development.
 - **Intervals after a tool change are too narrow at the low end.** Every rollout draws its own failure-model
   and linear-equation coefficients, so the intervals include coefficient uncertainty. With no action
   they cover the truth about as often as stated. After a lever change they mostly do; after a tool
@@ -383,7 +402,7 @@ python scripts/update_readme_results.py   # rewrite the tables in README.md and 
   truth. The cause, measured: the failure model is estimated from about 90 failures; fits on other
   60,000-step histories over- or under-estimate the same state by tens of percent. A longer history was
   tried and is not used: it improved some results but worsened calibration and caused false drift
-  confirmations (Phase 6 report).
+  confirmations.
 - **Costs are illustrative units, not money**, and the benchmark covers this one simulator.
 
 What changes for a real deployment: the ground-truth checks disappear (there is no simulator to compare
@@ -491,8 +510,8 @@ Deployment (Render for the backend, Vercel for the frontend): see [docs/DEPLOYME
 
 ## Project documents
 
-- Phase reports: [1](docs/phase_1_report.md), [2](docs/phase_2_report.md), [3](docs/phase_3_report.md), [4](docs/phase_4_report.md), [5](docs/phase_5_report.md)
-- [Demo script](docs/DEMO_SCRIPT.md), [slides outline](docs/SLIDES_OUTLINE.md), [judge Q&A](docs/JUDGE_QA.md), [final audit](docs/FINAL_AUDIT.md), [deployment](docs/DEPLOYMENT.md)
+- [Demo script](docs/DEMO_SCRIPT.md), [slides outline](docs/SLIDES_OUTLINE.md), [final audit](docs/FINAL_AUDIT.md), [deployment](docs/DEPLOYMENT.md)
+- Sample data in `backend/data/samples/` is simulated by the spindle simulator (illustrative constants, no ground truth included); regenerate it with `python scripts/generate_samples.py`.
 
 ## Tech stack
 
@@ -522,7 +541,7 @@ No GPU and no deep learning: every model trains in seconds on a laptop CPU.
 - S. Matzka (2020). Explainable Artificial Intelligence for Predictive Maintenance Applications. *Third
   International Conference on Artificial Intelligence for Industries (AI4I)*, 91-95. The AI4I 2020
   Predictive Maintenance Dataset, UCI Machine Learning Repository, CC BY 4.0, DOI 10.24432/C5HS5C
-  (included in `backend/data/external/` with its attribution).
+  (included as `backend/data/external/ai4i2020.csv`; the only change: line endings converted to LF).
 
 ## License
 

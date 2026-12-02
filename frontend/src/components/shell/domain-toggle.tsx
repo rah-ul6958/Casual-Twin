@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Domain selector (Phase 7, task C5): the same engine, optimizer and UI on the simulated CNC spindle or the
+ * Domain selector: the same engine, optimizer and UI on the simulated CNC spindle or the
  * simulated cloud service. Switching starts a fresh run of this viewer's simulation on the server, then the
  * page reloads so every view fetches the new domain's graph, levers and results.
  */

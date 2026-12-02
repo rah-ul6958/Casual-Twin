@@ -16,7 +16,7 @@ with the same seeds as CausalTwin. Two flags are stored for every method, Causal
 worse_than_no_action (true risk after > no-action true risk + BENCHMARK_WORSE_MARGIN) and
 false_reassurance (the method chose to do nothing while the true no-action risk was above the target).
 
-The situation search and the evaluation also run on the cloud service (Phase 7, task C5): pass its
+The situation search and the evaluation also run on the cloud service: pass its
 DomainSpec and models (see intelligence/cloud_twin.py). There, only B3 is evaluated.
 """
 

@@ -28,7 +28,7 @@ Three baselines are compared with CausalTwin in the benchmark, all using the sam
   each by the XGBoost model's predicted risk, and picks the cheapest one predicted to reach the same
   target with the same planning margin.
 
-Domains (Phase 7, task C5): the model can be trained on another domain's variables (the cloud service).
+Domains: the model can be trained on another domain's variables (the cloud service).
 B1 and B2 need the engineer's feature-to-action mapping above, which is written for the spindle, so on
 the cloud service only B3 runs: it needs nothing but the domain's levers, ranges and costs.
 
@@ -369,8 +369,8 @@ class BaselineModel:
         Outside the spindle domain only B3 ("counterfactual") is returned (see the module docstring).
 
         `shap_low_risk_rule`: B1 and B2 do nothing when the model's own risk is at or below the target
-        (on in the API and UI). The benchmark turns it off, so B1 and B2 always act as defined in Phase 7
-        task A1, which is the more favourable choice for them there. B3 always has this rule by design.
+        (on in the API and UI). The benchmark turns it off, so B1 and B2 always act as defined above,
+        which is the more favourable choice for them there. B3 always has this rule by design.
         """
         contributions = self.shap_values(row)
         if self.domain.name != CNC_DOMAIN.name:

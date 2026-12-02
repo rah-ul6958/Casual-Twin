@@ -12,7 +12,7 @@ cheapest of about 900 noisy estimates that pass a threshold favours estimates th
 out too low (the winner's curse); without the margin, 40% of benchmark recommendations
 predicted to meet the 10% target ended at 10.7-15% true risk. Costs are illustrative units.
 
-Selection rule (Phase 7, OPTIMIZER_SELECTION_RULE): with "confidence", an option qualifies only if
+Selection rule (OPTIMIZER_SELECTION_RULE): with "confidence", an option qualifies only if
 at least OPTIMIZER_REQUIRED_CONFIDENCE of its rollouts end at or below the target, so an option
 whose average looks good but whose spread reaches well above the target is not chosen. "margin" is
 the rule described above, kept for comparison. Besides the cheapest qualifying option, the result
@@ -20,7 +20,7 @@ names the smallest single-lever change that qualifies (the minimum effective cha
 whose best single change helps least, and a one-sentence headline in the form "Reducing X by 7% is
 predicted to cut failure risk from A to B within 5 minutes; changing Z gives negligible improvement."
 
-Domains (Phase 7, task C5): the levers, their ranges and costs, and the maintenance action come from a
+Domains: the levers, their ranges and costs, and the maintenance action come from a
 DomainSpec (the spindle's by default). The cloud service has no maintenance action, so its search is
 the single-lever and lever-pair grid only.
 """
@@ -449,7 +449,7 @@ def _act_by(
     horizon: int,
     target_risk: float,
 ) -> ActBy:
-    """How long the chosen action can wait and still meet the target (Phase 7, task C2).
+    """How long the chosen action can wait and still meet the target.
 
     The same action is started 0, ACT_BY_STEP_DELAY, 2 x ACT_BY_STEP_DELAY, ... steps into the horizon,
     and the risk of a failure within the horizon from now is evaluated with the finalists' rollouts
@@ -506,7 +506,7 @@ def dose_response(
     selection_rule: str | None = None,
     domain: DomainSpec = CNC_DOMAIN,
 ) -> DoseResponse:
-    """Predicted failure risk against each lever's percent change at the current state (task C2).
+    """Predicted failure risk against each lever's percent change at the current state.
 
     Reuses the optimizer's single-lever grid (OPTIMIZER_SINGLE_STEP_PCT steps up to each lever's
     largest allowed change), seed and rollout count, so every point equals the corresponding row of the

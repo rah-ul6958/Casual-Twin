@@ -58,7 +58,7 @@ def _live(request: Request) -> LiveLoop:
 def configuration(request: Request) -> dict[str, Any]:
     """Current settings, lever ranges and costs, variable metadata, budgets, and the baseline model card.
 
-    Levers, variables, faults, scenarios and the baseline follow the session's domain (task C5).
+    Levers, variables, faults, scenarios and the baseline follow the session's domain.
     """
     _state(request)
     live = _live(request)

@@ -318,7 +318,7 @@ def run_ai4i_check(path: Path = AI4I_DATA_PATH) -> dict[str, Any]:
         start = time.perf_counter()
         data = load_ai4i(path)
         engine = fit_causaltwin(data)
-        # The same discovery and causes, with the non-linear failure model (Phase 7, task B1).
+        # The same discovery and causes, with the non-linear failure model.
         spline_engines = {
             "causaltwin_spline": engine.with_failure_model("spline"),
             "causaltwin_spline_products": engine.with_failure_model("spline", interactions=True),
