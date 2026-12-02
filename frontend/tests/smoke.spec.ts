@@ -65,9 +65,13 @@ test("graph explorer marks lever edges verified by intervention", async ({ page 
   const errors = await open(page, "/graph");
   await expect(page.getByText(/verified by intervention \(\d+ lever edges/)).toBeVisible();
   const canvas = page.getByTestId("graph-canvas");
-  await canvas.getByTestId("rf__edge-causal:coolant_flow->coolant_temp").click({ force: true });
+  const edge = canvas.getByTestId("rf__edge-causal:coolant_flow->coolant_temp");
   const section = page.getByTestId("intervention-evidence");
-  await expect(section).toBeVisible();
+  // The graph redraws once when the first live data arrives; click again until the edge drawer opens.
+  await expect(async () => {
+    await edge.click({ force: true, timeout: 5_000 });
+    await expect(section).toBeVisible({ timeout: 3_000 });
+  }).toPass({ timeout: 30_000 });
   await expect(section.getByText("Verified by intervention")).toBeVisible();
   await expect(section.getByText(/clean setpoint changes of Coolant flow/i)).toBeVisible();
   expect(errors).toEqual([]);

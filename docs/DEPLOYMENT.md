@@ -12,7 +12,8 @@ Check them again before relying on them; hosting plans change.
 
 - The repository must be on GitHub (or GitLab/Bitbucket) so Render and Vercel can read it.
 - Run the checks locally first (see the README): backend tests, frontend build, `docker compose up --build`.
-- No secrets are needed: the app has no database, no API keys and no logins.
+- No secrets are needed: the app has no database and no logins. A language-model key for "Ask the
+  Twin" is optional (end of section 2); without it the assistant answers from fixed templates.
 
 ## 1. Choose the Render plan
 
@@ -25,21 +26,29 @@ Check them again before relying on them; hosting plans change.
 **Local stand-in for the free plan** (`docker run --cpus 0.1 --memory 512m`, Docker Desktop on the
 development laptop; Render's real behaviour may differ):
 
-- **Start-up:** the container reports healthy about 30 s after starting, with the models baked into the image.
-- **Memory:** about 200 MB of the 512 MB limit, with `CAUSALTWIN_DISCOVERY_JOBS=1`.
-- **Guided demo:** all 8 beats took 31 s in total; the drift beat alone took 20 s.
-- **Requests:** recommendation search 1.1-1.2 s; one what-if 40 ms.
+Measured on the current version, with the settings of `render.yaml`, one viewer:
+
+- **Start-up:** the container reports healthy about 70 s after starting, with the models of both domains
+  baked into the image.
+- **Memory:** about 235 MB of process memory with both domains loaded (the spindle and the cloud
+  service), with `CAUSALTWIN_DISCOVERY_JOBS=1`. The container's memory counter also includes file cache
+  up to the 512 MB limit, which the kernel frees as needed; the container was never killed or restarted.
+- **Guided demo:** all 8 beats took 63 s in total; the drift beat alone took 42 s.
+- **Requests:** recommendation search 3.5 to 8 s on the spindle (the answer lists every evaluated
+  option, about 0.5 MB) and 1.7 s on the cloud service; one what-if 0.3 s; switching the domain 0.7 s;
+  an incident-report PDF 4.5 s. When the Advisor asks for its three analyses at once, one of them is
+  told "busy" and is retried automatically by the browser.
+
+Measured on an earlier, faster version (each request now takes longer, see above):
+
 - **Live loop:** about 3 steps per second instead of 5.
+- **Two judges at once** (`CAUSALTWIN_MAX_SESSIONS=2`, each with a private simulation):
 
-The same stand-in with two judges at once (`CAUSALTWIN_MAX_SESSIONS=2`, each with a private simulation;
-measured after per-viewer simulations were added, before the live-loop pacing fix, so the live pace
-may now be slightly higher):
-
-- **Both watching:** each simulation ran at about 1.9 steps per second; a recommendation took about 8 s
-  (median) instead of 1.1 s, and a what-if about 1.2 s.
-- **One judge plays the guided demo while the other watches:** the demo took 75 s in total instead of
-  31 s (the drift beat 56 s), and the watching judge's simulation ran at about 1.2 steps per second.
-- **Memory:** at most 266 MB of the 512 MB limit.
+  - **Both watching:** each simulation ran at about 1.9 steps per second; a recommendation took about 8 s
+    (median) instead of 1.1 s, and a what-if about 1.2 s.
+  - **One judge plays the guided demo while the other watches:** the demo took 75 s in total instead of
+    31 s (the drift beat 56 s), and the watching judge's simulation ran at about 1.2 steps per second.
+  - **Memory:** at most 266 MB of the 512 MB limit.
 
 So the free plan works for two judges at a time, slowly; a paid plan is recommended for judging.
 
@@ -145,6 +154,11 @@ Open `FRONTEND_URL` in a fresh browser window and tick each item:
 - [ ] The What-If Lab answers when a slider moves, and the Advisor shows a recommendation next to the
       predictive baselines (B3 selected; B2 and B1 one click away).
 - [ ] The System Console shows log entries and pipeline timings.
+- [ ] The domain selector in the top bar switches to **Cloud service** (the page reloads, the Control
+      Room shows the request path, the Guided demo button is greyed out) and back to **CNC spindle**.
+- [ ] After the guided demo, the Control Room's alert feed shows **Markdown** and **PDF** links on the
+      risk alert, and the PDF downloads.
+- [ ] **Ask the Twin** answers a suggested question and shows "How I got this".
 - [ ] Data page: **Export CSV** downloads a file, and a small CSV upload returns a graph with the
       "no ground truth" banner.
 - [ ] The browser console shows no CORS errors.
@@ -170,7 +184,8 @@ kept between restarts. Each open tab then gets a fresh simulation and redraws it
 | Panels say "Cannot reach the CausalTwin backend" and the browser console shows a CORS error | `CAUSALTWIN_CORS_ORIGINS` does not exactly match `FRONTEND_URL` (scheme, no trailing slash). Fix it in Render (step 4). |
 | Top bar stays "Offline - retrying" but `/health` works | `NEXT_PUBLIC_WS_URL` is wrong (needs `wss://` and `/ws/stream`), or the frontend was not redeployed after changing it. |
 | "The backend did not answer within 35 s" | The backend is waking up or overloaded. Wait and press Retry. |
-| "The server is busy with other computations" (503) | More than two heavy requests at once. Retry after a few seconds. |
+| "The server is busy with other computations" (503) | More than two heavy requests at once. The browser retries for about 12 s by itself; if the message stays, press Retry. |
+| The **Guided demo** button is greyed out | The domain selector is on **Cloud service**; the demo is written for the spindle. Switch back to **CNC spindle**. |
 | A request answers 504 after 30 s | The server is too slow for the plan. A demo beat may be holding the simulation; wait for it, or use a larger plan. |
 | The service restarts repeatedly with out-of-memory errors | Keep `CAUSALTWIN_DISCOVERY_JOBS=1`, or use a plan with more memory. |
 | The top bar says **Shared** | All private simulations are in use by open tabs. Close unused tabs (a slot frees 30 s after a tab closes), reload, or raise `CAUSALTWIN_MAX_SESSIONS` on a larger plan. The tooltip explains the reason. |

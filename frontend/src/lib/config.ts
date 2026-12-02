@@ -13,8 +13,11 @@ export const UPLOAD_TIMEOUT_MS = 130_000;
 export const DEMO_TIMEOUT_MS = 300_000;
 /** Switching domain can train the cloud service models on a fresh server (seconds; minutes on a slow host). */
 export const DOMAIN_TIMEOUT_MS = 180_000;
-/** A "server busy" answer (HTTP 503) is retried this many times in all, waiting 1x, 2x, ... this delay. */
-export const BUSY_RETRY_ATTEMPTS = 4;
+/**
+ * A "server busy" answer (HTTP 503) is retried this many times in all, waiting 1x, 2x, ... this delay (12 s in
+ * total, longer than the slowest heavy request on a free 0.1-CPU server, about 8 s).
+ */
+export const BUSY_RETRY_ATTEMPTS = 6;
 export const BUSY_RETRY_DELAY_MS = 800;
 
 /** How many live points the charts keep (rolling buffer). */

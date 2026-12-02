@@ -1,7 +1,8 @@
 # CausalTwin
 
 **A causal digital twin for a CNC milling spindle: it finds why the machine is failing, which
-lever actually prevents it, and how much to change it, and it checks its own answers.**
+lever actually prevents it, and how much to change it, and it checks its own answers. The same engine
+also runs on a simulated cloud service.**
 
 Hackathon track SNH-AI-01, "CausalTwin: AI That Discovers Why a System Is Failing".
 
@@ -472,41 +473,138 @@ yet):
 
 ## Running it
 
-**One command** (Docker Desktop or Docker Engine with Compose):
+There are two ways to run CausalTwin on your own computer. **Docker is the easiest**: one command
+starts everything, with nothing else to install. The second way runs the backend and the frontend
+directly with Python and Node.js.
+
+### Option 1: Docker (recommended)
+
+**You need:**
+
+- [Git](https://git-scm.com/downloads), to download the code.
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) on Windows or macOS (on Windows it
+  uses WSL 2, which its installer sets up), or Docker Engine with the Compose plugin on Linux.
+- About 5 GB of free disk space and 4 GB of RAM.
+
+**Steps:**
+
+1. **Start Docker Desktop** and wait until it says the engine is running.
+2. **Download the code** and open the folder:
+
+   ```bash
+   git clone https://github.com/rah-ul6958/Casual-Twin.git
+   cd Casual-Twin
+   ```
+
+3. **Build and start everything:**
+
+   ```bash
+   docker compose up --build
+   ```
+
+   The first time this takes several minutes: it downloads the base images, installs the Python and
+   Node.js packages, and trains the models of both simulated domains inside the image. Later starts
+   take a few seconds. The frontend waits until the backend reports healthy.
+4. **Open http://localhost:3000** in your browser. The top bar shows a green **Live** indicator and a
+   step counter that keeps increasing. The API and its interactive documentation are at
+   http://localhost:8000/docs.
+5. **To stop:** press `Ctrl+C` in the terminal, or run `docker compose down`. To start again later:
+   `docker compose up` (add `--build` only after changing the code).
+
+Settings are optional. To change them, copy `.env.example` to `.env` (Windows PowerShell:
+`Copy-Item .env.example .env`; macOS and Linux: `cp .env.example .env`), edit it, and run
+`docker compose up --build` again. The comments in the file explain each setting.
+
+### Option 2: Without Docker
+
+**You need:** Git, [Python 3.11](https://www.python.org/downloads/) (the version the project is tested
+with) and [Node.js](https://nodejs.org/) 20.9 or newer. Use two terminals.
+
+**Terminal 1, the backend:**
 
 ```bash
-docker compose up --build
+cd Casual-Twin/backend
+python3.11 -m venv .venv               # Windows: py -3.11 -m venv .venv
+source .venv/bin/activate              # Windows PowerShell: .venv\Scripts\Activate.ps1
+pip install -r requirements.txt        # requirements-dev.txt adds the test tools
+uvicorn causaltwin.api.app:app --port 8000
 ```
 
-Open http://localhost:3000. The API is at http://localhost:8000 (documentation at `/docs`). The first
-build installs the dependencies and trains the models inside the image, which takes several minutes.
-Settings: copy `.env.example` to `.env`.
+The first start trains the models and caches them in `backend/data/` (under a minute on a laptop);
+later starts load them in seconds. Wait until the terminal shows `Application startup complete`.
 
-**Manual setup** (Python 3.11, Node.js 20.9 or newer):
+**Terminal 2, the frontend:**
 
 ```bash
-# Backend
-cd backend
-python3.11 -m venv .venv
-.venv/Scripts/activate                # Windows; use: source .venv/bin/activate on Linux/macOS
-pip install -r requirements-dev.txt
-uvicorn causaltwin.api.app:app --port 8000      # first start trains and caches the models (about 30 s)
-
-# Frontend (second terminal)
-cd frontend
+cd Casual-Twin/frontend
 npm install
-npm run dev                           # or: npm run build && npm run start
+npm run dev                            # or, faster in the browser: npm run build, then npm run start
 ```
 
-**Tests and checks:**
+Open http://localhost:3000. The frontend looks for the backend at http://localhost:8000 by default, so
+no settings are needed. (To point it elsewhere, copy `frontend/.env.example` to `frontend/.env.local`
+and edit it.)
+
+### What to try first
+
+1. **Guided demo** (top bar): eight steps in which risk rises, CausalTwin recommends the cheapest fix,
+   it is applied, a hidden fault appears and the causal graph rewires itself. Press **Next beat** to
+   move on.
+2. **Benchmark** page: CausalTwin against three predictive baselines on 30 simulated high-risk moments,
+   every case listed, losses included.
+3. **Domain selector** (top bar): switch from **CNC spindle** to **Cloud service** to see the same
+   engine on a simulated web service. Switch back to play the guided demo.
+4. **Ask the Twin** (top bar): ask "Why is risk rising?" and open "How I got this".
+5. **Incident report:** after the guided demo, open the Control Room and click **PDF** on a risk alert.
+
+Each browser tab gets its own simulation, so experimenting in one tab does not affect another.
+
+### If something goes wrong
+
+| Problem | Fix |
+|---|---|
+| `Cannot connect to the Docker daemon` or `failed to connect to the docker API` | Docker Desktop is not running. Start it and wait until it is ready. |
+| `port is already allocated` (8000 or 3000) | Another program uses the port. Stop it, or set `BACKEND_PORT` / `FRONTEND_PORT` in `.env`; if you change the backend port, also set `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_WS_URL` to it, then `docker compose up --build`. |
+| The page loads but the top bar says **Offline - retrying** | The backend is still starting (first start). Wait a minute; it connects by itself. |
+| A panel says "The server is busy" | Several heavy computations are running; the browser retries by itself. If it stays, press **Retry**. |
+| The **Guided demo** button is greyed out | The domain selector is on **Cloud service**. Switch it to **CNC spindle**. |
+| Windows: `Activate.ps1 cannot be loaded because running scripts is disabled` | Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once in PowerShell, then activate again. |
+| Windows: Git says `detected dubious ownership in repository` | Run `git config --global --add safe.directory <path to the folder>` once. |
+| `pip install` fails on a newer Python | Use Python 3.11; some scientific packages are pinned to versions built for it. |
+
+### Tests and checks
 
 ```bash
-cd backend && python -m pytest -q && python -m ruff check . && python -m mypy causaltwin tests
-cd frontend && npm run lint && npm run typecheck && npm run build   # typecheck generates Next.js route types first
-cd frontend && npm run test:e2e       # end-to-end tests against running servers (Playwright)
+cd backend && pip install -r requirements-dev.txt
+python -m pytest -q && python -m ruff check . && python -m mypy causaltwin scripts tests
+cd ../frontend && npm run lint && npm run typecheck && npm run build   # typecheck generates Next.js route types first
+npx playwright install chromium         # once: the browser for the end-to-end tests
+npx playwright test --project=chromium  # end-to-end tests
 ```
 
-Deployment (Render for the backend, Vercel for the frontend): see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+The end-to-end tests use the backend on port 8000 and the built frontend on port 3000. On Windows,
+with the backend's virtual environment in `backend/.venv`, Playwright starts both itself. Otherwise start
+them first: the backend with the environment variable `CAUSALTWIN_MAX_SESSIONS=60` (every test opens its
+own simulation), and the frontend with `npm run start` after `npm run build`.
+
+### Putting it online (free plans)
+
+The backend runs on [Render](https://render.com) from `render.yaml` (free plan) and the frontend on
+[Vercel](https://vercel.com) (free Hobby plan). Both deploy straight from the GitHub repository, and no
+secrets are needed. The short version:
+
+1. Push the repository to GitHub.
+2. Render: **New > Blueprint**, pick the repository; enter `http://localhost:3000` for
+   `CAUSALTWIN_CORS_ORIGINS` for now. Wait for **Live** and copy the backend address.
+3. Vercel: **Add New > Project**, pick the repository, set **Root Directory** to `frontend`, and add
+   `NEXT_PUBLIC_API_URL` (the backend address) and `NEXT_PUBLIC_WS_URL` (the same address with `wss://`
+   and `/ws/stream`). Deploy and copy the frontend address.
+4. Back in Render, set `CAUSALTWIN_CORS_ORIGINS` to the frontend address and save.
+5. Put the frontend address in this README's **Live demo** line at the top.
+
+The free Render plan has 0.1 CPU and sleeps after 15 idle minutes, so the first visit after a pause
+takes about a minute and every computation is slower than on a laptop. Every step, the checks to run
+afterwards, and two faster options for live judging are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Project documents
 
