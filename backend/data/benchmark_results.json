@@ -1,0 +1,2716 @@
+{
+  "source": "Simulator ground truth (benchmark judged by the real simulator)",
+  "settings": {
+    "situations_per_scenario": 6,
+    "seeds_per_situation": 8,
+    "horizon_steps": 30,
+    "target_risk": 0.1,
+    "selection_rule": "margin",
+    "required_confidence": 0.8,
+    "baseline_low_risk_rule": false,
+    "min_true_risk": 0.15,
+    "success": "true risk after the action <= target"
+  },
+  "n_cases": 30,
+  "summary": {
+    "causaltwin": {
+      "success_rate": 0.9333333333333333,
+      "n_success": 28,
+      "mean_risk_reduction": 0.2665920604564502,
+      "mean_true_risk_after": 0.037548351198736105,
+      "mean_failure_rate_after": 0.0,
+      "mean_cost": 6.593333333333334,
+      "blamed": {
+        "ambient_temp -> coolant_temp -> bearing_temp": 7,
+        "tool_wear": 23
+      },
+      "n_no_action": 0,
+      "n_worse_than_no_action": 0,
+      "cases_worse_than_no_action": [],
+      "n_false_reassurance": 0,
+      "cases_false_reassurance": []
+    },
+    "baselines": {
+      "naive_shap": {
+        "success_rate": 0.03333333333333333,
+        "n_success": 1,
+        "mean_risk_reduction": 0.0033778376991206375,
+        "mean_true_risk_after": 0.3007625739560656,
+        "mean_failure_rate_after": 0.2375,
+        "mean_cost": 2.52,
+        "blamed": {
+          "ambient_temp": 6,
+          "vibration": 22,
+          "lube_rate": 1,
+          "tool_wear": 1
+        },
+        "n_no_action": 6,
+        "n_worse_than_no_action": 1,
+        "cases_worse_than_no_action": [
+          11
+        ],
+        "n_false_reassurance": 6,
+        "cases_false_reassurance": [
+          0,
+          7,
+          8,
+          19,
+          21,
+          28
+        ]
+      },
+      "actionable_shap": {
+        "success_rate": 0.5666666666666667,
+        "n_success": 17,
+        "mean_risk_reduction": 0.16032409850993254,
+        "mean_true_risk_after": 0.14381631314525375,
+        "mean_failure_rate_after": 0.1,
+        "mean_cost": 5.6933333333333325,
+        "blamed": {
+          "tool_wear": 17,
+          "lube_rate": 7,
+          "coolant_flow": 4,
+          "spindle_speed": 1,
+          "load_pct": 1
+        },
+        "n_no_action": 0,
+        "n_worse_than_no_action": 6,
+        "cases_worse_than_no_action": [
+          8,
+          11,
+          14,
+          18,
+          23,
+          24
+        ],
+        "n_false_reassurance": 0,
+        "cases_false_reassurance": []
+      },
+      "counterfactual": {
+        "success_rate": 0.5,
+        "n_success": 15,
+        "mean_risk_reduction": 0.20246870770334358,
+        "mean_true_risk_after": 0.10167170395184272,
+        "mean_failure_rate_after": 0.05,
+        "mean_cost": 4.488,
+        "blamed": {
+          "tool_wear": 15,
+          "coolant_flow": 3,
+          "none": 8,
+          "coolant_flow + lube_rate": 2,
+          "lube_rate": 1,
+          "load_pct + lube_rate": 1
+        },
+        "n_no_action": 8,
+        "n_worse_than_no_action": 3,
+        "cases_worse_than_no_action": [
+          9,
+          14,
+          16
+        ],
+        "n_false_reassurance": 8,
+        "cases_false_reassurance": [
+          8,
+          10,
+          11,
+          13,
+          15,
+          19,
+          21,
+          29
+        ]
+      }
+    },
+    "main_baseline": "counterfactual",
+    "baseline_labels": {
+      "naive_shap": "B1: naive SHAP",
+      "actionable_shap": "B2: actionable SHAP",
+      "counterfactual": "B3: predict-then-optimize"
+    },
+    "mean_true_risk_no_action": 0.3041404116551862,
+    "mean_failure_rate_no_action": 0.23333333333333334,
+    "wins": {
+      "baseline": 3,
+      "tie": 13,
+      "causaltwin": 14
+    },
+    "cases_where_causaltwin_is_worse": [
+      0,
+      7,
+      27
+    ],
+    "wins_by_baseline": {
+      "naive_shap": {
+        "causaltwin": 29,
+        "tie": 1
+      },
+      "actionable_shap": {
+        "baseline": 5,
+        "tie": 12,
+        "causaltwin": 13
+      },
+      "counterfactual": {
+        "baseline": 3,
+        "tie": 13,
+        "causaltwin": 14
+      }
+    },
+    "cases_where_causaltwin_is_worse_by_baseline": {
+      "naive_shap": [],
+      "actionable_shap": [
+        0,
+        5,
+        12,
+        27,
+        28
+      ],
+      "counterfactual": [
+        0,
+        7,
+        27
+      ]
+    }
+  },
+  "per_scenario": {
+    "normal": {
+      "n": 6,
+      "causaltwin_success": 1.0,
+      "baseline_success": {
+        "naive_shap": 0.0,
+        "actionable_shap": 0.8333333333333334,
+        "counterfactual": 0.8333333333333334
+      }
+    },
+    "overload": {
+      "n": 6,
+      "causaltwin_success": 1.0,
+      "baseline_success": {
+        "naive_shap": 0.0,
+        "actionable_shap": 0.3333333333333333,
+        "counterfactual": 0.16666666666666666
+      }
+    },
+    "cooling_failure": {
+      "n": 6,
+      "causaltwin_success": 1.0,
+      "baseline_success": {
+        "naive_shap": 0.16666666666666666,
+        "actionable_shap": 0.6666666666666666,
+        "counterfactual": 0.16666666666666666
+      }
+    },
+    "heat_wave": {
+      "n": 6,
+      "causaltwin_success": 1.0,
+      "baseline_success": {
+        "naive_shap": 0.0,
+        "actionable_shap": 0.3333333333333333,
+        "counterfactual": 0.6666666666666666
+      }
+    },
+    "tool_wear": {
+      "n": 6,
+      "causaltwin_success": 0.6666666666666666,
+      "baseline_success": {
+        "naive_shap": 0.0,
+        "actionable_shap": 0.6666666666666666,
+        "counterfactual": 0.6666666666666666
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": 0,
+      "scenario": "normal",
+      "seed": 7000,
+      "step": 3269,
+      "true_risk_no_action": 0.2107782445346133,
+      "failure_rate_no_action": 0.125,
+      "twin_risk_no_action": 0.19828738640200513,
+      "twin_risk_no_action_interval": [
+        0.14392599662658695,
+        0.3247590750065626
+      ],
+      "causaltwin": {
+        "action": "coolant_flow +30%, lube_rate +30%",
+        "blamed": "ambient_temp -> coolant_temp -> bearing_temp",
+        "cost": 3.9000000000000012,
+        "true_risk_after": 0.08453259604353772,
+        "risk_reduction": 0.12624564849107558,
+        "failure_rate_after": 0.0,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.07575749299067452,
+        "predicted_risk_after_interval": [
+          0.052748550449276115,
+          0.1259886961824978
+        ]
+      },
+      "baselines": {
+        "naive_shap": {
+          "action": "ambient_temp cannot be controlled; no action.",
+          "blamed": "ambient_temp",
+          "cost": 0.0,
+          "true_risk_after": 0.2107782445346133,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.125,
+          "success": false,
+          "no_action": true,
+          "worse_than_no_action": false,
+          "false_reassurance": true,
+          "predicted_risk_after": null,
+          "predicted_risk_after_interval": null
+        },
+        "actionable_shap": {
+          "action": "Change the tool.",
+          "blamed": "tool_wear",
+          "cost": 8.0,
+          "true_risk_after": 0.002397809472741888,
+          "risk_reduction": 0.20838043506187143,
+          "failure_rate_after": 0.0,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.0008474442292936146,
+          "predicted_risk_after_interval": null
+        },
+        "counterfactual": {
+          "action": "Change the tool. XGBoost predicts failure risk drops from 59.1% to 0.1% (cost 8.0).",
+          "blamed": "tool_wear",
+          "cost": 8.0,
+          "true_risk_after": 0.002397809472741888,
+          "risk_reduction": 0.20838043506187143,
+          "failure_rate_after": 0.0,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.0008474442292936146,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "baseline",
+      "winner_by_baseline": {
+        "naive_shap": "causaltwin",
+        "actionable_shap": "baseline",
+        "counterfactual": "baseline"
+      }
+    },
+    {
+      "case_id": 1,
+      "scenario": "normal",
+      "seed": 7000,
+      "step": 10103,
+      "true_risk_no_action": 0.19982730061140874,
+      "failure_rate_no_action": 0.125,
+      "twin_risk_no_action": 0.27588227485828165,
+      "twin_risk_no_action_interval": [
+        0.20569288765270402,
+        0.42310041009234334
+      ],
+      "causaltwin": {
+        "action": "tool change",
+        "blamed": "tool_wear",
+        "cost": 8.0,
+        "true_risk_after": 0.0009637017400542791,
+        "risk_reduction": 0.19886359887135446,
+        "failure_rate_after": 0.0,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.0052637833637054435,
+        "predicted_risk_after_interval": [
+          0.004095008991211291,
+          0.006583868255584007
+        ]
+      },
+      "baselines": {
+        "naive_shap": {
+          "action": "Damp vibration (remove the vibration signal's noise component).",
+          "blamed": "vibration",
+          "cost": 3.0,
+          "true_risk_after": 0.19982730061140874,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.125,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": null,
+          "predicted_risk_after_interval": null
+        },
+        "actionable_shap": {
+          "action": "Change the tool.",
+          "blamed": "tool_wear",
+          "cost": 8.0,
+          "true_risk_after": 0.0009637017400542791,
+          "risk_reduction": 0.19886359887135446,
+          "failure_rate_after": 0.0,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.0001660960988374427,
+          "predicted_risk_after_interval": null
+        },
+        "counterfactual": {
+          "action": "Change the tool. XGBoost predicts failure risk drops from 18.1% to 0.0% (cost 8.0).",
+          "blamed": "tool_wear",
+          "cost": 8.0,
+          "true_risk_after": 0.0009637017400542791,
+          "risk_reduction": 0.19886359887135446,
+          "failure_rate_after": 0.0,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.0001660960988374427,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "tie",
+      "winner_by_baseline": {
+        "naive_shap": "causaltwin",
+        "actionable_shap": "tie",
+        "counterfactual": "tie"
+      }
+    },
+    {
+      "case_id": 2,
+      "scenario": "normal",
+      "seed": 7000,
+      "step": 11078,
+      "true_risk_no_action": 0.4598081038636194,
+      "failure_rate_no_action": 0.5,
+      "twin_risk_no_action": 0.4790644792349509,
+      "twin_risk_no_action_interval": [
+        0.3642337575760229,
+        0.6718376792304751
+      ],
+      "causaltwin": {
+        "action": "tool change",
+        "blamed": "ambient_temp -> coolant_temp -> bearing_temp",
+        "cost": 8.0,
+        "true_risk_after": 0.005693635107607148,
+        "risk_reduction": 0.45411446875601225,
+        "failure_rate_after": 0.0,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.010539905274421855,
+        "predicted_risk_after_interval": [
+          0.007783417543859828,
+          0.014184377795943141
+        ]
+      },
+      "baselines": {
+        "naive_shap": {
+          "action": "Damp vibration (remove the vibration signal's noise component).",
+          "blamed": "vibration",
+          "cost": 3.0,
+          "true_risk_after": 0.4598081038636194,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.5,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": null,
+          "predicted_risk_after_interval": null
+        },
+        "actionable_shap": {
+          "action": "Change the tool.",
+          "blamed": "tool_wear",
+          "cost": 8.0,
+          "true_risk_after": 0.005693635107607148,
+          "risk_reduction": 0.45411446875601225,
+          "failure_rate_after": 0.0,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.0012531147804111242,
+          "predicted_risk_after_interval": null
+        },
+        "counterfactual": {
+          "action": "Change the tool. XGBoost predicts failure risk drops from 65.8% to 0.1% (cost 8.0).",
+          "blamed": "tool_wear",
+          "cost": 8.0,
+          "true_risk_after": 0.005693635107607148,
+          "risk_reduction": 0.45411446875601225,
+          "failure_rate_after": 0.0,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.0012531147804111242,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "tie",
+      "winner_by_baseline": {
+        "naive_shap": "causaltwin",
+        "actionable_shap": "tie",
+        "counterfactual": "tie"
+      }
+    },
+    {
+      "case_id": 3,
+      "scenario": "normal",
+      "seed": 7001,
+      "step": 1636,
+      "true_risk_no_action": 0.27292755770030297,
+      "failure_rate_no_action": 0.125,
+      "twin_risk_no_action": 0.2560341614989081,
+      "twin_risk_no_action_interval": [
+        0.19337683411653384,
+        0.3939426185577625
+      ],
+      "causaltwin": {
+        "action": "tool change",
+        "blamed": "tool_wear",
+        "cost": 8.0,
+        "true_risk_after": 0.002408561689845462,
+        "risk_reduction": 0.2705189960104575,
+        "failure_rate_after": 0.0,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.007991032980626098,
+        "predicted_risk_after_interval": [
+          0.006286018339300209,
+          0.00962870403756417
+        ]
+      },
+      "baselines": {
+        "naive_shap": {
+          "action": "Damp vibration (remove the vibration signal's noise component).",
+          "blamed": "vibration",
+          "cost": 3.0,
+          "true_risk_after": 0.27292755770030297,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.125,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": null,
+          "predicted_risk_after_interval": null
+        },
+        "actionable_shap": {
+          "action": "Change lube_rate from 0.869 to 1.04 (+20%).",
+          "blamed": "lube_rate",
+          "cost": 1.6,
+          "true_risk_after": 0.2126328969277144,
+          "risk_reduction": 0.060294660772588576,
+          "failure_rate_after": 0.125,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.22414253652095795,
+          "predicted_risk_after_interval": null
+        },
+        "counterfactual": {
+          "action": "Change the tool. XGBoost predicts failure risk drops from 31.8% to 0.0% (cost 8.0).",
+          "blamed": "tool_wear",
+          "cost": 8.0,
+          "true_risk_after": 0.002408561689845462,
+          "risk_reduction": 0.2705189960104575,
+          "failure_rate_after": 0.0,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.0004495253670029342,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "tie",
+      "winner_by_baseline": {
+        "naive_shap": "causaltwin",
+        "actionable_shap": "causaltwin",
+        "counterfactual": "tie"
+      }
+    },
+    {
+      "case_id": 4,
+      "scenario": "normal",
+      "seed": 7001,
+      "step": 12853,
+      "true_risk_no_action": 0.24351988737191166,
+      "failure_rate_no_action": 0.25,
+      "twin_risk_no_action": 0.3191973298885067,
+      "twin_risk_no_action_interval": [
+        0.239287227890318,
+        0.4624615899119446
+      ],
+      "causaltwin": {
+        "action": "tool change",
+        "blamed": "tool_wear",
+        "cost": 8.0,
+        "true_risk_after": 0.0005450542953140819,
+        "risk_reduction": 0.24297483307659756,
+        "failure_rate_after": 0.0,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.00799325263238002,
+        "predicted_risk_after_interval": [
+          0.006473516561038351,
+          0.009575300352814774
+        ]
+      },
+      "baselines": {
+        "naive_shap": {
+          "action": "Damp vibration (remove the vibration signal's noise component).",
+          "blamed": "vibration",
+          "cost": 3.0,
+          "true_risk_after": 0.24351988737191166,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.25,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": null,
+          "predicted_risk_after_interval": null
+        },
+        "actionable_shap": {
+          "action": "Change the tool.",
+          "blamed": "tool_wear",
+          "cost": 8.0,
+          "true_risk_after": 0.0005450542953140819,
+          "risk_reduction": 0.24297483307659756,
+          "failure_rate_after": 0.0,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.00013949500862509012,
+          "predicted_risk_after_interval": null
+        },
+        "counterfactual": {
+          "action": "Change the tool. XGBoost predicts failure risk drops from 22.5% to 0.0% (cost 8.0).",
+          "blamed": "tool_wear",
+          "cost": 8.0,
+          "true_risk_after": 0.0005450542953140819,
+          "risk_reduction": 0.24297483307659756,
+          "failure_rate_after": 0.0,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.00013949500862509012,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "tie",
+      "winner_by_baseline": {
+        "naive_shap": "causaltwin",
+        "actionable_shap": "tie",
+        "counterfactual": "tie"
+      }
+    },
+    {
+      "case_id": 5,
+      "scenario": "normal",
+      "seed": 7001,
+      "step": 19041,
+      "true_risk_no_action": 0.17350548146112624,
+      "failure_rate_no_action": 0.125,
+      "twin_risk_no_action": 0.16380890001192824,
+      "twin_risk_no_action_interval": [
+        0.1201713208162212,
+        0.26443211964908414
+      ],
+      "causaltwin": {
+        "action": "coolant_flow +30%, lube_rate +15%",
+        "blamed": "tool_wear",
+        "cost": 2.6999999999999993,
+        "true_risk_after": 0.07760938388423934,
+        "risk_reduction": 0.0958960975768869,
+        "failure_rate_after": 0.0,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.07697630292062412,
+        "predicted_risk_after_interval": [
+          0.05407886101943461,
+          0.11848952234386224
+        ]
+      },
+      "baselines": {
+        "naive_shap": {
+          "action": "Damp vibration (remove the vibration signal's noise component).",
+          "blamed": "vibration",
+          "cost": 3.0,
+          "true_risk_after": 0.17350548146112624,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.125,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": null,
+          "predicted_risk_after_interval": null
+        },
+        "actionable_shap": {
+          "action": "Change the tool.",
+          "blamed": "tool_wear",
+          "cost": 8.0,
+          "true_risk_after": 0.0018093242199146153,
+          "risk_reduction": 0.17169615724121162,
+          "failure_rate_after": 0.0,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.0004007084935437888,
+          "predicted_risk_after_interval": null
+        },
+        "counterfactual": {
+          "action": "Change coolant_flow from 20 to 24 (+20%). XGBoost predicts failure risk drops from 22.3% to 7.9% (cost 1.0).",
+          "blamed": "coolant_flow",
+          "cost": 1.0,
+          "true_risk_after": 0.11013687445551587,
+          "risk_reduction": 0.06336860700561037,
+          "failure_rate_after": 0.0,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.0788695439696312,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "causaltwin",
+      "winner_by_baseline": {
+        "naive_shap": "causaltwin",
+        "actionable_shap": "baseline",
+        "counterfactual": "causaltwin"
+      }
+    },
+    {
+      "case_id": 6,
+      "scenario": "overload",
+      "seed": 7100,
+      "step": 776,
+      "true_risk_no_action": 0.1598481512827989,
+      "failure_rate_no_action": 0.0,
+      "twin_risk_no_action": 0.18999945260989398,
+      "twin_risk_no_action_interval": [
+        0.13880674228227247,
+        0.30238088196705826
+      ],
+      "causaltwin": {
+        "action": "coolant_flow +25%, lube_rate +25%",
+        "blamed": "tool_wear",
+        "cost": 3.25,
+        "true_risk_after": 0.07865132006001722,
+        "risk_reduction": 0.08119683122278167,
+        "failure_rate_after": 0.0,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.0768641946453484,
+        "predicted_risk_after_interval": [
+          0.05417501675232925,
+          0.11762431118036439
+        ]
+      },
+      "baselines": {
+        "naive_shap": {
+          "action": "Damp vibration (remove the vibration signal's noise component).",
+          "blamed": "vibration",
+          "cost": 3.0,
+          "true_risk_after": 0.1598481512827989,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.0,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": null,
+          "predicted_risk_after_interval": null
+        },
+        "actionable_shap": {
+          "action": "Change coolant_flow from 19 to 23.7 (+25%).",
+          "blamed": "coolant_flow",
+          "cost": 1.2500000000000002,
+          "true_risk_after": 0.11931055562593597,
+          "risk_reduction": 0.04053759565686292,
+          "failure_rate_after": 0.0,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.028943369165062904,
+          "predicted_risk_after_interval": null
+        },
+        "counterfactual": {
+          "action": "Change coolant_flow from 19 to 21.6 (+14%). XGBoost predicts failure risk drops from 12.2% to 7.8% (cost 0.7).",
+          "blamed": "coolant_flow",
+          "cost": 0.7000000000000011,
+          "true_risk_after": 0.1383034658442646,
+          "risk_reduction": 0.0215446854385343,
+          "failure_rate_after": 0.0,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.07778532058000565,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "causaltwin",
+      "winner_by_baseline": {
+        "naive_shap": "causaltwin",
+        "actionable_shap": "causaltwin",
+        "counterfactual": "causaltwin"
+      }
+    },
+    {
+      "case_id": 7,
+      "scenario": "overload",
+      "seed": 7100,
+      "step": 2058,
+      "true_risk_no_action": 0.19934117779245428,
+      "failure_rate_no_action": 0.125,
+      "twin_risk_no_action": 0.18473405290843772,
+      "twin_risk_no_action_interval": [
+        0.1367557103349222,
+        0.295305647908513
+      ],
+      "causaltwin": {
+        "action": "coolant_flow +30%, lube_rate +25%",
+        "blamed": "tool_wear",
+        "cost": 3.5,
+        "true_risk_after": 0.09932316118342087,
+        "risk_reduction": 0.10001801660903341,
+        "failure_rate_after": 0.0,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.0770178517927663,
+        "predicted_risk_after_interval": [
+          0.05515734720221452,
+          0.11973473709647171
+        ]
+      },
+      "baselines": {
+        "naive_shap": {
+          "action": "ambient_temp cannot be controlled; no action.",
+          "blamed": "ambient_temp",
+          "cost": 0.0,
+          "true_risk_after": 0.19934117779245428,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.125,
+          "success": false,
+          "no_action": true,
+          "worse_than_no_action": false,
+          "false_reassurance": true,
+          "predicted_risk_after": null,
+          "predicted_risk_after_interval": null
+        },
+        "actionable_shap": {
+          "action": "Change lube_rate from 0.92 to 1.2 (+30%).",
+          "blamed": "lube_rate",
+          "cost": 2.4000000000000004,
+          "true_risk_after": 0.11394002494062926,
+          "risk_reduction": 0.08540115285182502,
+          "failure_rate_after": 0.0,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.2633909285068512,
+          "predicted_risk_after_interval": null
+        },
+        "counterfactual": {
+          "action": "Change the tool. XGBoost predicts failure risk drops from 37.3% to 0.1% (cost 8.0).",
+          "blamed": "tool_wear",
+          "cost": 8.0,
+          "true_risk_after": 0.0016943928881903714,
+          "risk_reduction": 0.1976467849042639,
+          "failure_rate_after": 0.0,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.0005853591719642282,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "baseline",
+      "winner_by_baseline": {
+        "naive_shap": "causaltwin",
+        "actionable_shap": "causaltwin",
+        "counterfactual": "baseline"
+      }
+    },
+    {
+      "case_id": 8,
+      "scenario": "overload",
+      "seed": 7100,
+      "step": 2888,
+      "true_risk_no_action": 0.16188881373195044,
+      "failure_rate_no_action": 0.0,
+      "twin_risk_no_action": 0.12568635544227164,
+      "twin_risk_no_action_interval": [
+        0.09252393279869134,
+        0.20139771622697641
+      ],
+      "causaltwin": {
+        "action": "coolant_flow +15%, lube_rate +15%",
+        "blamed": "tool_wear",
+        "cost": 1.9499999999999993,
+        "true_risk_after": 0.09130167598628453,
+        "risk_reduction": 0.07058713774566591,
+        "failure_rate_after": 0.0,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.07732486012212952,
+        "predicted_risk_after_interval": [
+          0.05602168708359825,
+          0.1176231886451034
+        ]
+      },
+      "baselines": {
+        "naive_shap": {
+          "action": "ambient_temp cannot be controlled; no action.",
+          "blamed": "ambient_temp",
+          "cost": 0.0,
+          "true_risk_after": 0.16188881373195044,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.0,
+          "success": false,
+          "no_action": true,
+          "worse_than_no_action": false,
+          "false_reassurance": true,
+          "predicted_risk_after": null,
+          "predicted_risk_after_interval": null
+        },
+        "actionable_shap": {
+          "action": "Change spindle_speed from 3,395 to 3,904 (+15%).",
+          "blamed": "spindle_speed",
+          "cost": 7.499999999999995,
+          "true_risk_after": 0.2450720192267704,
+          "risk_reduction": -0.08318320549481997,
+          "failure_rate_after": 0.125,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": true,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.053283777087926865,
+          "predicted_risk_after_interval": null
+        },
+        "counterfactual": {
+          "action": "No action (its model predicts low risk): XGBoost predicts 7.8% failure risk, at or below the 10% target.",
+          "blamed": "none",
+          "cost": 0.0,
+          "true_risk_after": 0.16188881373195044,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.0,
+          "success": false,
+          "no_action": true,
+          "worse_than_no_action": false,
+          "false_reassurance": true,
+          "predicted_risk_after": 0.07771189510822296,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "causaltwin",
+      "winner_by_baseline": {
+        "naive_shap": "causaltwin",
+        "actionable_shap": "causaltwin",
+        "counterfactual": "causaltwin"
+      }
+    },
+    {
+      "case_id": 9,
+      "scenario": "overload",
+      "seed": 7100,
+      "step": 3328,
+      "true_risk_no_action": 0.17003562477341863,
+      "failure_rate_no_action": 0.0,
+      "twin_risk_no_action": 0.20450944124684425,
+      "twin_risk_no_action_interval": [
+        0.15059337389796842,
+        0.3216348798104884
+      ],
+      "causaltwin": {
+        "action": "tool change",
+        "blamed": "tool_wear",
+        "cost": 8.0,
+        "true_risk_after": 0.001174421629743183,
+        "risk_reduction": 0.16886120314367545,
+        "failure_rate_after": 0.0,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.004668047686651231,
+        "predicted_risk_after_interval": [
+          0.003584527058377468,
+          0.00584234684435041
+        ]
+      },
+      "baselines": {
+        "naive_shap": {
+          "action": "Damp vibration (remove the vibration signal's noise component).",
+          "blamed": "vibration",
+          "cost": 3.0,
+          "true_risk_after": 0.17003562477341863,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.0,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": null,
+          "predicted_risk_after_interval": null
+        },
+        "actionable_shap": {
+          "action": "Change the tool.",
+          "blamed": "tool_wear",
+          "cost": 8.0,
+          "true_risk_after": 0.001174421629743183,
+          "risk_reduction": 0.16886120314367545,
+          "failure_rate_after": 0.0,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.00021761991956736892,
+          "predicted_risk_after_interval": null
+        },
+        "counterfactual": {
+          "action": "Change coolant_flow from 25 to 23.7 (-5%); lube_rate from 0.786 to 0.55 (-30%). XGBoost predicts failure risk drops from 14.5% to 7.9% (cost 2.7).",
+          "blamed": "coolant_flow + lube_rate",
+          "cost": 2.6500000000000012,
+          "true_risk_after": 0.2884169160371015,
+          "risk_reduction": -0.11838129126368288,
+          "failure_rate_after": 0.25,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": true,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.07867691665887833,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "causaltwin",
+      "winner_by_baseline": {
+        "naive_shap": "causaltwin",
+        "actionable_shap": "tie",
+        "counterfactual": "causaltwin"
+      }
+    },
+    {
+      "case_id": 10,
+      "scenario": "overload",
+      "seed": 7100,
+      "step": 3813,
+      "true_risk_no_action": 0.19143554709948335,
+      "failure_rate_no_action": 0.125,
+      "twin_risk_no_action": 0.22987613665618498,
+      "twin_risk_no_action_interval": [
+        0.16792171745461734,
+        0.35067758270129834
+      ],
+      "causaltwin": {
+        "action": "tool change",
+        "blamed": "tool_wear",
+        "cost": 8.0,
+        "true_risk_after": 0.002257143941631512,
+        "risk_reduction": 0.18917840315785184,
+        "failure_rate_after": 0.0,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.006341068087637307,
+        "predicted_risk_after_interval": [
+          0.004754826173588744,
+          0.008282671382929567
+        ]
+      },
+      "baselines": {
+        "naive_shap": {
+          "action": "Damp vibration (remove the vibration signal's noise component).",
+          "blamed": "vibration",
+          "cost": 3.0,
+          "true_risk_after": 0.19143554709948335,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.125,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": null,
+          "predicted_risk_after_interval": null
+        },
+        "actionable_shap": {
+          "action": "Change the tool.",
+          "blamed": "tool_wear",
+          "cost": 8.0,
+          "true_risk_after": 0.002257143941631512,
+          "risk_reduction": 0.18917840315785184,
+          "failure_rate_after": 0.0,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.00016756818513385952,
+          "predicted_risk_after_interval": null
+        },
+        "counterfactual": {
+          "action": "No action (its model predicts low risk): XGBoost predicts 4.5% failure risk, at or below the 10% target.",
+          "blamed": "none",
+          "cost": 0.0,
+          "true_risk_after": 0.19143554709948335,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.125,
+          "success": false,
+          "no_action": true,
+          "worse_than_no_action": false,
+          "false_reassurance": true,
+          "predicted_risk_after": 0.04510865733027458,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "causaltwin",
+      "winner_by_baseline": {
+        "naive_shap": "causaltwin",
+        "actionable_shap": "tie",
+        "counterfactual": "causaltwin"
+      }
+    },
+    {
+      "case_id": 11,
+      "scenario": "overload",
+      "seed": 7100,
+      "step": 8358,
+      "true_risk_no_action": 0.24668955224779304,
+      "failure_rate_no_action": 0.125,
+      "twin_risk_no_action": 0.27309766396826585,
+      "twin_risk_no_action_interval": [
+        0.20405549295740344,
+        0.407197530769055
+      ],
+      "causaltwin": {
+        "action": "tool change",
+        "blamed": "tool_wear",
+        "cost": 8.0,
+        "true_risk_after": 0.0021138009368955185,
+        "risk_reduction": 0.24457575131089754,
+        "failure_rate_after": 0.0,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.009926024425446272,
+        "predicted_risk_after_interval": [
+          0.007990912556149938,
+          0.011634209930362776
+        ]
+      },
+      "baselines": {
+        "naive_shap": {
+          "action": "Change lube_rate from 0.662 to 0.53 (-20%).",
+          "blamed": "lube_rate",
+          "cost": 1.6,
+          "true_risk_after": 0.3442155451981854,
+          "risk_reduction": -0.09752599295039238,
+          "failure_rate_after": 0.25,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": true,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.018137047067284584,
+          "predicted_risk_after_interval": null
+        },
+        "actionable_shap": {
+          "action": "Change lube_rate from 0.662 to 0.53 (-20%).",
+          "blamed": "lube_rate",
+          "cost": 1.6,
+          "true_risk_after": 0.3442155451981854,
+          "risk_reduction": -0.09752599295039238,
+          "failure_rate_after": 0.25,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": true,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.018137047067284584,
+          "predicted_risk_after_interval": null
+        },
+        "counterfactual": {
+          "action": "No action (its model predicts low risk): XGBoost predicts 2.3% failure risk, at or below the 10% target.",
+          "blamed": "none",
+          "cost": 0.0,
+          "true_risk_after": 0.24668955224779304,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.125,
+          "success": false,
+          "no_action": true,
+          "worse_than_no_action": false,
+          "false_reassurance": true,
+          "predicted_risk_after": 0.022507784888148308,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "causaltwin",
+      "winner_by_baseline": {
+        "naive_shap": "causaltwin",
+        "actionable_shap": "causaltwin",
+        "counterfactual": "causaltwin"
+      }
+    },
+    {
+      "case_id": 12,
+      "scenario": "cooling_failure",
+      "seed": 7200,
+      "step": 355,
+      "true_risk_no_action": 0.19805343699673347,
+      "failure_rate_no_action": 0.25,
+      "twin_risk_no_action": 0.23114088718667788,
+      "twin_risk_no_action_interval": [
+        0.17007347423742733,
+        0.3627421539068533
+      ],
+      "causaltwin": {
+        "action": "spindle_speed -10%, lube_rate +25%",
+        "blamed": "tool_wear",
+        "cost": 7.0,
+        "true_risk_after": 0.08265885988364523,
+        "risk_reduction": 0.11539457711308825,
+        "failure_rate_after": 0.0,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.07608808096620014,
+        "predicted_risk_after_interval": [
+          0.0539288405620142,
+          0.11665506852753352
+        ]
+      },
+      "baselines": {
+        "naive_shap": {
+          "action": "Damp vibration (remove the vibration signal's noise component).",
+          "blamed": "vibration",
+          "cost": 3.0,
+          "true_risk_after": 0.19805343699673347,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.25,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": null,
+          "predicted_risk_after_interval": null
+        },
+        "actionable_shap": {
+          "action": "Change the tool.",
+          "blamed": "tool_wear",
+          "cost": 8.0,
+          "true_risk_after": 0.0018349711175646155,
+          "risk_reduction": 0.19621846587916886,
+          "failure_rate_after": 0.0,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.00015476587577722967,
+          "predicted_risk_after_interval": null
+        },
+        "counterfactual": {
+          "action": "Change lube_rate from 1.19 to 1.4 (+18%). XGBoost predicts failure risk drops from 14.0% to 7.6% (cost 1.4).",
+          "blamed": "lube_rate",
+          "cost": 1.44,
+          "true_risk_after": 0.12756568410933708,
+          "risk_reduction": 0.0704877528873964,
+          "failure_rate_after": 0.0,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.07628325372934341,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "causaltwin",
+      "winner_by_baseline": {
+        "naive_shap": "causaltwin",
+        "actionable_shap": "baseline",
+        "counterfactual": "causaltwin"
+      }
+    },
+    {
+      "case_id": 13,
+      "scenario": "cooling_failure",
+      "seed": 7200,
+      "step": 2282,
+      "true_risk_no_action": 0.19930678193598161,
+      "failure_rate_no_action": 0.0,
+      "twin_risk_no_action": 0.1835638008955782,
+      "twin_risk_no_action_interval": [
+        0.13145121622181793,
+        0.28205787074989325
+      ],
+      "causaltwin": {
+        "action": "tool change",
+        "blamed": "tool_wear",
+        "cost": 8.0,
+        "true_risk_after": 0.00044565801197009314,
+        "risk_reduction": 0.1988611239240115,
+        "failure_rate_after": 0.0,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.008837983514159176,
+        "predicted_risk_after_interval": [
+          0.007055750834872249,
+          0.010477614018125329
+        ]
+      },
+      "baselines": {
+        "naive_shap": {
+          "action": "Change the tool.",
+          "blamed": "tool_wear",
+          "cost": 8.0,
+          "true_risk_after": 0.00044565801197009314,
+          "risk_reduction": 0.1988611239240115,
+          "failure_rate_after": 0.0,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.0003243678074795753,
+          "predicted_risk_after_interval": null
+        },
+        "actionable_shap": {
+          "action": "Change the tool.",
+          "blamed": "tool_wear",
+          "cost": 8.0,
+          "true_risk_after": 0.00044565801197009314,
+          "risk_reduction": 0.1988611239240115,
+          "failure_rate_after": 0.0,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.0003243678074795753,
+          "predicted_risk_after_interval": null
+        },
+        "counterfactual": {
+          "action": "No action (its model predicts low risk): XGBoost predicts 8.6% failure risk, at or below the 10% target.",
+          "blamed": "none",
+          "cost": 0.0,
+          "true_risk_after": 0.19930678193598161,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.0,
+          "success": false,
+          "no_action": true,
+          "worse_than_no_action": false,
+          "false_reassurance": true,
+          "predicted_risk_after": 0.08554428070783615,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "causaltwin",
+      "winner_by_baseline": {
+        "naive_shap": "tie",
+        "actionable_shap": "tie",
+        "counterfactual": "causaltwin"
+      }
+    },
+    {
+      "case_id": 14,
+      "scenario": "cooling_failure",
+      "seed": 7200,
+      "step": 3871,
+      "true_risk_no_action": 0.2953249169896448,
+      "failure_rate_no_action": 0.25,
+      "twin_risk_no_action": 0.274888797118706,
+      "twin_risk_no_action_interval": [
+        0.2036939476371155,
+        0.424297192418752
+      ],
+      "causaltwin": {
+        "action": "tool change",
+        "blamed": "tool_wear",
+        "cost": 8.0,
+        "true_risk_after": 0.001506049610761312,
+        "risk_reduction": 0.2938188673788835,
+        "failure_rate_after": 0.0,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.0037931455450955255,
+        "predicted_risk_after_interval": [
+          0.0028495892095750596,
+          0.0048824158886455514
+        ]
+      },
+      "baselines": {
+        "naive_shap": {
+          "action": "Damp vibration (remove the vibration signal's noise component).",
+          "blamed": "vibration",
+          "cost": 3.0,
+          "true_risk_after": 0.2953249169896448,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.25,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": null,
+          "predicted_risk_after_interval": null
+        },
+        "actionable_shap": {
+          "action": "Change coolant_flow from 16.3 to 13 (-20%).",
+          "blamed": "coolant_flow",
+          "cost": 0.9999999999999997,
+          "true_risk_after": 0.3382112879321305,
+          "risk_reduction": -0.04288637094248571,
+          "failure_rate_after": 0.25,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": true,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.07954268157482147,
+          "predicted_risk_after_interval": null
+        },
+        "counterfactual": {
+          "action": "Change coolant_flow from 16.3 to 13.7 (-16%). XGBoost predicts failure risk drops from 12.5% to 8.0% (cost 0.8).",
+          "blamed": "coolant_flow",
+          "cost": 0.8,
+          "true_risk_after": 0.3230630601671721,
+          "risk_reduction": -0.02773814317752732,
+          "failure_rate_after": 0.25,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": true,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.07954268157482147,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "causaltwin",
+      "winner_by_baseline": {
+        "naive_shap": "causaltwin",
+        "actionable_shap": "causaltwin",
+        "counterfactual": "causaltwin"
+      }
+    },
+    {
+      "case_id": 15,
+      "scenario": "cooling_failure",
+      "seed": 7200,
+      "step": 4452,
+      "true_risk_no_action": 0.22011709897937315,
+      "failure_rate_no_action": 0.125,
+      "twin_risk_no_action": 0.24920457522665282,
+      "twin_risk_no_action_interval": [
+        0.17651090720105628,
+        0.3801298401585425
+      ],
+      "causaltwin": {
+        "action": "tool change",
+        "blamed": "tool_wear",
+        "cost": 8.0,
+        "true_risk_after": 0.00459139689523716,
+        "risk_reduction": 0.215525702084136,
+        "failure_rate_after": 0.0,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.005043580265694372,
+        "predicted_risk_after_interval": [
+          0.002947694080135449,
+          0.008292639601881268
+        ]
+      },
+      "baselines": {
+        "naive_shap": {
+          "action": "Damp vibration (remove the vibration signal's noise component).",
+          "blamed": "vibration",
+          "cost": 3.0,
+          "true_risk_after": 0.22011709897937315,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.125,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": null,
+          "predicted_risk_after_interval": null
+        },
+        "actionable_shap": {
+          "action": "Change lube_rate from 0.61 to 0.732 (+20%).",
+          "blamed": "lube_rate",
+          "cost": 1.5999999999999996,
+          "true_risk_after": 0.2058718403224113,
+          "risk_reduction": 0.014245258656961857,
+          "failure_rate_after": 0.125,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.08024904131889343,
+          "predicted_risk_after_interval": null
+        },
+        "counterfactual": {
+          "action": "No action (its model predicts low risk): XGBoost predicts 8.5% failure risk, at or below the 10% target.",
+          "blamed": "none",
+          "cost": 0.0,
+          "true_risk_after": 0.22011709897937315,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.125,
+          "success": false,
+          "no_action": true,
+          "worse_than_no_action": false,
+          "false_reassurance": true,
+          "predicted_risk_after": 0.08485256135463715,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "causaltwin",
+      "winner_by_baseline": {
+        "naive_shap": "causaltwin",
+        "actionable_shap": "causaltwin",
+        "counterfactual": "causaltwin"
+      }
+    },
+    {
+      "case_id": 16,
+      "scenario": "cooling_failure",
+      "seed": 7200,
+      "step": 7497,
+      "true_risk_no_action": 0.21483732134607025,
+      "failure_rate_no_action": 0.125,
+      "twin_risk_no_action": 0.26493825774304397,
+      "twin_risk_no_action_interval": [
+        0.19315196334429355,
+        0.3945757292821749
+      ],
+      "causaltwin": {
+        "action": "tool change",
+        "blamed": "tool_wear",
+        "cost": 8.0,
+        "true_risk_after": 0.0023901855210677198,
+        "risk_reduction": 0.21244713582500252,
+        "failure_rate_after": 0.0,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.006342952082199427,
+        "predicted_risk_after_interval": [
+          0.004666638370062903,
+          0.008375934784244712
+        ]
+      },
+      "baselines": {
+        "naive_shap": {
+          "action": "Damp vibration (remove the vibration signal's noise component).",
+          "blamed": "vibration",
+          "cost": 3.0,
+          "true_risk_after": 0.21483732134607025,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.125,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": null,
+          "predicted_risk_after_interval": null
+        },
+        "actionable_shap": {
+          "action": "Change the tool.",
+          "blamed": "tool_wear",
+          "cost": 8.0,
+          "true_risk_after": 0.0023901855210677198,
+          "risk_reduction": 0.21244713582500252,
+          "failure_rate_after": 0.0,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.00039581264718435705,
+          "predicted_risk_after_interval": null
+        },
+        "counterfactual": {
+          "action": "Change coolant_flow from 10.6 to 10.1 (-5%); lube_rate from 0.869 to 0.956 (+10%). XGBoost predicts failure risk drops from 10.2% to 7.8% (cost 1.1).",
+          "blamed": "coolant_flow + lube_rate",
+          "cost": 1.0500000000000012,
+          "true_risk_after": 0.22544831196797205,
+          "risk_reduction": -0.010610990621901795,
+          "failure_rate_after": 0.125,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": true,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.07787202298641205,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "causaltwin",
+      "winner_by_baseline": {
+        "naive_shap": "causaltwin",
+        "actionable_shap": "tie",
+        "counterfactual": "causaltwin"
+      }
+    },
+    {
+      "case_id": 17,
+      "scenario": "cooling_failure",
+      "seed": 7200,
+      "step": 8450,
+      "true_risk_no_action": 0.4559403740727459,
+      "failure_rate_no_action": 0.5,
+      "twin_risk_no_action": 0.44331709695887306,
+      "twin_risk_no_action_interval": [
+        0.33923794412186864,
+        0.6354500895392607
+      ],
+      "causaltwin": {
+        "action": "tool change",
+        "blamed": "tool_wear",
+        "cost": 8.0,
+        "true_risk_after": 0.006840566182895816,
+        "risk_reduction": 0.4490998078898501,
+        "failure_rate_after": 0.0,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.014144066542854184,
+        "predicted_risk_after_interval": [
+          0.01093170025779111,
+          0.018169184322341186
+        ]
+      },
+      "baselines": {
+        "naive_shap": {
+          "action": "Damp vibration (remove the vibration signal's noise component).",
+          "blamed": "vibration",
+          "cost": 3.0,
+          "true_risk_after": 0.4559403740727459,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.5,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": null,
+          "predicted_risk_after_interval": null
+        },
+        "actionable_shap": {
+          "action": "Change the tool.",
+          "blamed": "tool_wear",
+          "cost": 8.0,
+          "true_risk_after": 0.006840566182895816,
+          "risk_reduction": 0.4490998078898501,
+          "failure_rate_after": 0.0,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.001930489670485258,
+          "predicted_risk_after_interval": null
+        },
+        "counterfactual": {
+          "action": "Change the tool. XGBoost predicts failure risk drops from 22.3% to 0.2% (cost 8.0).",
+          "blamed": "tool_wear",
+          "cost": 8.0,
+          "true_risk_after": 0.006840566182895816,
+          "risk_reduction": 0.4490998078898501,
+          "failure_rate_after": 0.0,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.001930489670485258,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "tie",
+      "winner_by_baseline": {
+        "naive_shap": "causaltwin",
+        "actionable_shap": "tie",
+        "counterfactual": "tie"
+      }
+    },
+    {
+      "case_id": 18,
+      "scenario": "heat_wave",
+      "seed": 7300,
+      "step": 841,
+      "true_risk_no_action": 0.770719602781297,
+      "failure_rate_no_action": 0.625,
+      "twin_risk_no_action": 0.7605266348983336,
+      "twin_risk_no_action_interval": [
+        0.620064358564743,
+        0.9184180415529289
+      ],
+      "causaltwin": {
+        "action": "tool change",
+        "blamed": "ambient_temp -> coolant_temp -> bearing_temp",
+        "cost": 8.0,
+        "true_risk_after": 0.0307099574016282,
+        "risk_reduction": 0.7400096453796688,
+        "failure_rate_after": 0.0,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.04791579867649784,
+        "predicted_risk_after_interval": [
+          0.03408979563110319,
+          0.06468750612692553
+        ]
+      },
+      "baselines": {
+        "naive_shap": {
+          "action": "Damp vibration (remove the vibration signal's noise component).",
+          "blamed": "vibration",
+          "cost": 3.0,
+          "true_risk_after": 0.770719602781297,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.625,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": null,
+          "predicted_risk_after_interval": null
+        },
+        "actionable_shap": {
+          "action": "Change coolant_flow from 14.7 to 11.7 (-20%).",
+          "blamed": "coolant_flow",
+          "cost": 0.9999999999999999,
+          "true_risk_after": 0.8188876535179361,
+          "risk_reduction": -0.0481680507366391,
+          "failure_rate_after": 0.75,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": true,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.7420631051063538,
+          "predicted_risk_after_interval": null
+        },
+        "counterfactual": {
+          "action": "Change the tool. XGBoost predicts failure risk drops from 76.6% to 0.4% (cost 8.0).",
+          "blamed": "tool_wear",
+          "cost": 8.0,
+          "true_risk_after": 0.0307099574016282,
+          "risk_reduction": 0.7400096453796688,
+          "failure_rate_after": 0.0,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.003815565025433898,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "tie",
+      "winner_by_baseline": {
+        "naive_shap": "causaltwin",
+        "actionable_shap": "causaltwin",
+        "counterfactual": "tie"
+      }
+    },
+    {
+      "case_id": 19,
+      "scenario": "heat_wave",
+      "seed": 7300,
+      "step": 1368,
+      "true_risk_no_action": 0.21018082926171072,
+      "failure_rate_no_action": 0.125,
+      "twin_risk_no_action": 0.1871520690704344,
+      "twin_risk_no_action_interval": [
+        0.13219037445116946,
+        0.30115397440355596
+      ],
+      "causaltwin": {
+        "action": "spindle_speed -10%, coolant_flow +25%",
+        "blamed": "ambient_temp -> coolant_temp -> bearing_temp",
+        "cost": 6.249999999999999,
+        "true_risk_after": 0.08751085258961519,
+        "risk_reduction": 0.12266997667209553,
+        "failure_rate_after": 0.0,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.07308956187177358,
+        "predicted_risk_after_interval": [
+          0.05044512565639504,
+          0.11682260124190467
+        ]
+      },
+      "baselines": {
+        "naive_shap": {
+          "action": "ambient_temp cannot be controlled; no action.",
+          "blamed": "ambient_temp",
+          "cost": 0.0,
+          "true_risk_after": 0.21018082926171072,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.125,
+          "success": false,
+          "no_action": true,
+          "worse_than_no_action": false,
+          "false_reassurance": true,
+          "predicted_risk_after": null,
+          "predicted_risk_after_interval": null
+        },
+        "actionable_shap": {
+          "action": "Change coolant_flow from 21.5 to 26.9 (+25%).",
+          "blamed": "coolant_flow",
+          "cost": 1.25,
+          "true_risk_after": 0.148339301754702,
+          "risk_reduction": 0.06184152750700872,
+          "failure_rate_after": 0.0,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.01473273802548647,
+          "predicted_risk_after_interval": null
+        },
+        "counterfactual": {
+          "action": "No action (its model predicts low risk): XGBoost predicts 7.7% failure risk, at or below the 10% target.",
+          "blamed": "none",
+          "cost": 0.0,
+          "true_risk_after": 0.21018082926171072,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.125,
+          "success": false,
+          "no_action": true,
+          "worse_than_no_action": false,
+          "false_reassurance": true,
+          "predicted_risk_after": 0.07678427547216415,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "causaltwin",
+      "winner_by_baseline": {
+        "naive_shap": "causaltwin",
+        "actionable_shap": "causaltwin",
+        "counterfactual": "causaltwin"
+      }
+    },
+    {
+      "case_id": 20,
+      "scenario": "heat_wave",
+      "seed": 7300,
+      "step": 2101,
+      "true_risk_no_action": 0.2926898469086092,
+      "failure_rate_no_action": 0.25,
+      "twin_risk_no_action": 0.26043932707658113,
+      "twin_risk_no_action_interval": [
+        0.19428942840548152,
+        0.3991430301999676
+      ],
+      "causaltwin": {
+        "action": "tool change",
+        "blamed": "tool_wear",
+        "cost": 8.0,
+        "true_risk_after": 0.0022189538968970107,
+        "risk_reduction": 0.2904708930117122,
+        "failure_rate_after": 0.0,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.007161745256199145,
+        "predicted_risk_after_interval": [
+          0.005608632996708806,
+          0.008620742775552801
+        ]
+      },
+      "baselines": {
+        "naive_shap": {
+          "action": "Damp vibration (remove the vibration signal's noise component).",
+          "blamed": "vibration",
+          "cost": 3.0,
+          "true_risk_after": 0.2926898469086092,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.25,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": null,
+          "predicted_risk_after_interval": null
+        },
+        "actionable_shap": {
+          "action": "Change the tool.",
+          "blamed": "tool_wear",
+          "cost": 8.0,
+          "true_risk_after": 0.0022189538968970107,
+          "risk_reduction": 0.2904708930117122,
+          "failure_rate_after": 0.0,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.00016701739514246583,
+          "predicted_risk_after_interval": null
+        },
+        "counterfactual": {
+          "action": "Change the tool. XGBoost predicts failure risk drops from 34.6% to 0.0% (cost 8.0).",
+          "blamed": "tool_wear",
+          "cost": 8.0,
+          "true_risk_after": 0.0022189538968970107,
+          "risk_reduction": 0.2904708930117122,
+          "failure_rate_after": 0.0,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.00016701739514246583,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "tie",
+      "winner_by_baseline": {
+        "naive_shap": "causaltwin",
+        "actionable_shap": "tie",
+        "counterfactual": "tie"
+      }
+    },
+    {
+      "case_id": 21,
+      "scenario": "heat_wave",
+      "seed": 7300,
+      "step": 2511,
+      "true_risk_no_action": 0.1810111282436498,
+      "failure_rate_no_action": 0.125,
+      "twin_risk_no_action": 0.178204523308194,
+      "twin_risk_no_action_interval": [
+        0.12045020125986232,
+        0.29152062520065786
+      ],
+      "causaltwin": {
+        "action": "spindle_speed -10%, coolant_flow +30%",
+        "blamed": "ambient_temp -> coolant_temp -> bearing_temp",
+        "cost": 6.500000000000002,
+        "true_risk_after": 0.09443936991457096,
+        "risk_reduction": 0.08657175832907883,
+        "failure_rate_after": 0.0,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.0751934178152185,
+        "predicted_risk_after_interval": [
+          0.05002324526333279,
+          0.1275641103517194
+        ]
+      },
+      "baselines": {
+        "naive_shap": {
+          "action": "ambient_temp cannot be controlled; no action.",
+          "blamed": "ambient_temp",
+          "cost": 0.0,
+          "true_risk_after": 0.1810111282436498,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.125,
+          "success": false,
+          "no_action": true,
+          "worse_than_no_action": false,
+          "false_reassurance": true,
+          "predicted_risk_after": null,
+          "predicted_risk_after_interval": null
+        },
+        "actionable_shap": {
+          "action": "Change lube_rate from 0.637 to 0.828 (+30%).",
+          "blamed": "lube_rate",
+          "cost": 2.400000000000001,
+          "true_risk_after": 0.14185322705557335,
+          "risk_reduction": 0.03915790118807644,
+          "failure_rate_after": 0.0,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.02240120619535446,
+          "predicted_risk_after_interval": null
+        },
+        "counterfactual": {
+          "action": "No action (its model predicts low risk): XGBoost predicts 2.6% failure risk, at or below the 10% target.",
+          "blamed": "none",
+          "cost": 0.0,
+          "true_risk_after": 0.1810111282436498,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.125,
+          "success": false,
+          "no_action": true,
+          "worse_than_no_action": false,
+          "false_reassurance": true,
+          "predicted_risk_after": 0.025726910680532455,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "causaltwin",
+      "winner_by_baseline": {
+        "naive_shap": "causaltwin",
+        "actionable_shap": "causaltwin",
+        "counterfactual": "causaltwin"
+      }
+    },
+    {
+      "case_id": 22,
+      "scenario": "heat_wave",
+      "seed": 7300,
+      "step": 3147,
+      "true_risk_no_action": 0.49568063763990144,
+      "failure_rate_no_action": 0.5,
+      "twin_risk_no_action": 0.6352824751210453,
+      "twin_risk_no_action_interval": [
+        0.4986092488954936,
+        0.8321386063235069
+      ],
+      "causaltwin": {
+        "action": "tool change",
+        "blamed": "tool_wear",
+        "cost": 8.0,
+        "true_risk_after": 0.007013733187287957,
+        "risk_reduction": 0.4886669044526135,
+        "failure_rate_after": 0.0,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.008846095244295133,
+        "predicted_risk_after_interval": [
+          0.005235686171752097,
+          0.014361415151515407
+        ]
+      },
+      "baselines": {
+        "naive_shap": {
+          "action": "Damp vibration (remove the vibration signal's noise component).",
+          "blamed": "vibration",
+          "cost": 3.0,
+          "true_risk_after": 0.49568063763990144,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.5,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": null,
+          "predicted_risk_after_interval": null
+        },
+        "actionable_shap": {
+          "action": "Change the tool.",
+          "blamed": "tool_wear",
+          "cost": 8.0,
+          "true_risk_after": 0.007013733187287957,
+          "risk_reduction": 0.4886669044526135,
+          "failure_rate_after": 0.0,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.0006820695125497878,
+          "predicted_risk_after_interval": null
+        },
+        "counterfactual": {
+          "action": "Change the tool. XGBoost predicts failure risk drops from 39.4% to 0.1% (cost 8.0).",
+          "blamed": "tool_wear",
+          "cost": 8.0,
+          "true_risk_after": 0.007013733187287957,
+          "risk_reduction": 0.4886669044526135,
+          "failure_rate_after": 0.0,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.0006820695125497878,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "tie",
+      "winner_by_baseline": {
+        "naive_shap": "causaltwin",
+        "actionable_shap": "tie",
+        "counterfactual": "tie"
+      }
+    },
+    {
+      "case_id": 23,
+      "scenario": "heat_wave",
+      "seed": 7300,
+      "step": 4059,
+      "true_risk_no_action": 0.3748909845154063,
+      "failure_rate_no_action": 0.25,
+      "twin_risk_no_action": 0.3571024607497823,
+      "twin_risk_no_action_interval": [
+        0.2713506769803622,
+        0.5238969013818978
+      ],
+      "causaltwin": {
+        "action": "tool change",
+        "blamed": "tool_wear",
+        "cost": 8.0,
+        "true_risk_after": 0.006033977252650355,
+        "risk_reduction": 0.36885700726275594,
+        "failure_rate_after": 0.0,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.014350642406147671,
+        "predicted_risk_after_interval": [
+          0.011093592339828613,
+          0.01809147745563363
+        ]
+      },
+      "baselines": {
+        "naive_shap": {
+          "action": "Damp vibration (remove the vibration signal's noise component).",
+          "blamed": "vibration",
+          "cost": 3.0,
+          "true_risk_after": 0.3748909845154063,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.25,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": null,
+          "predicted_risk_after_interval": null
+        },
+        "actionable_shap": {
+          "action": "Change lube_rate from 0.732 to 0.586 (-20%).",
+          "blamed": "lube_rate",
+          "cost": 1.5999999999999994,
+          "true_risk_after": 0.4834442616180781,
+          "risk_reduction": -0.10855327710267176,
+          "failure_rate_after": 0.5,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": true,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.3228858709335327,
+          "predicted_risk_after_interval": null
+        },
+        "counterfactual": {
+          "action": "Change the tool. XGBoost predicts failure risk drops from 37.3% to 0.6% (cost 8.0).",
+          "blamed": "tool_wear",
+          "cost": 8.0,
+          "true_risk_after": 0.006033977252650355,
+          "risk_reduction": 0.36885700726275594,
+          "failure_rate_after": 0.0,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.005529581569135189,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "tie",
+      "winner_by_baseline": {
+        "naive_shap": "causaltwin",
+        "actionable_shap": "causaltwin",
+        "counterfactual": "tie"
+      }
+    },
+    {
+      "case_id": 24,
+      "scenario": "tool_wear",
+      "seed": 7400,
+      "step": 352,
+      "true_risk_no_action": 0.7742701283490396,
+      "failure_rate_no_action": 0.625,
+      "twin_risk_no_action": 0.885975801884298,
+      "twin_risk_no_action_interval": [
+        0.7867954576448151,
+        0.9822952222591754
+      ],
+      "causaltwin": {
+        "action": "tool change",
+        "blamed": "tool_wear",
+        "cost": 8.0,
+        "true_risk_after": 0.006921376427645037,
+        "risk_reduction": 0.7673487519213946,
+        "failure_rate_after": 0.0,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.023559206434295713,
+        "predicted_risk_after_interval": [
+          0.019132792002642045,
+          0.028812801594068377
+        ]
+      },
+      "baselines": {
+        "naive_shap": {
+          "action": "Damp vibration (remove the vibration signal's noise component).",
+          "blamed": "vibration",
+          "cost": 3.0,
+          "true_risk_after": 0.7742701283490396,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.625,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": null,
+          "predicted_risk_after_interval": null
+        },
+        "actionable_shap": {
+          "action": "Change lube_rate from 0.626 to 0.501 (-20%).",
+          "blamed": "lube_rate",
+          "cost": 1.6000000000000003,
+          "true_risk_after": 0.905428431153461,
+          "risk_reduction": -0.13115830280442142,
+          "failure_rate_after": 0.75,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": true,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.2625763416290283,
+          "predicted_risk_after_interval": null
+        },
+        "counterfactual": {
+          "action": "Change the tool. XGBoost predicts failure risk drops from 33.8% to 0.1% (cost 8.0).",
+          "blamed": "tool_wear",
+          "cost": 8.0,
+          "true_risk_after": 0.006921376427645037,
+          "risk_reduction": 0.7673487519213946,
+          "failure_rate_after": 0.0,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.001311780884861946,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "tie",
+      "winner_by_baseline": {
+        "naive_shap": "causaltwin",
+        "actionable_shap": "causaltwin",
+        "counterfactual": "tie"
+      }
+    },
+    {
+      "case_id": 25,
+      "scenario": "tool_wear",
+      "seed": 7400,
+      "step": 910,
+      "true_risk_no_action": 0.6007079641750476,
+      "failure_rate_no_action": 0.625,
+      "twin_risk_no_action": 0.4735249796556286,
+      "twin_risk_no_action_interval": [
+        0.36368692541385284,
+        0.6709928409589959
+      ],
+      "causaltwin": {
+        "action": "tool change",
+        "blamed": "tool_wear",
+        "cost": 8.0,
+        "true_risk_after": 0.005501087566172139,
+        "risk_reduction": 0.5952068766088754,
+        "failure_rate_after": 0.0,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.006753940005291463,
+        "predicted_risk_after_interval": [
+          0.0050387925241374585,
+          0.00902045978449052
+        ]
+      },
+      "baselines": {
+        "naive_shap": {
+          "action": "Damp vibration (remove the vibration signal's noise component).",
+          "blamed": "vibration",
+          "cost": 3.0,
+          "true_risk_after": 0.6007079641750476,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.625,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": null,
+          "predicted_risk_after_interval": null
+        },
+        "actionable_shap": {
+          "action": "Change the tool.",
+          "blamed": "tool_wear",
+          "cost": 8.0,
+          "true_risk_after": 0.005501087566172139,
+          "risk_reduction": 0.5952068766088754,
+          "failure_rate_after": 0.0,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.00028719668625853956,
+          "predicted_risk_after_interval": null
+        },
+        "counterfactual": {
+          "action": "Change the tool. XGBoost predicts failure risk drops from 38.4% to 0.0% (cost 8.0).",
+          "blamed": "tool_wear",
+          "cost": 8.0,
+          "true_risk_after": 0.005501087566172139,
+          "risk_reduction": 0.5952068766088754,
+          "failure_rate_after": 0.0,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.00028719668625853956,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "tie",
+      "winner_by_baseline": {
+        "naive_shap": "causaltwin",
+        "actionable_shap": "tie",
+        "counterfactual": "tie"
+      }
+    },
+    {
+      "case_id": 26,
+      "scenario": "tool_wear",
+      "seed": 7400,
+      "step": 1310,
+      "true_risk_no_action": 0.4791608039505746,
+      "failure_rate_no_action": 0.5,
+      "twin_risk_no_action": 0.4816613408377119,
+      "twin_risk_no_action_interval": [
+        0.37161543563643434,
+        0.6663876265645344
+      ],
+      "causaltwin": {
+        "action": "tool change",
+        "blamed": "tool_wear",
+        "cost": 8.0,
+        "true_risk_after": 0.0008137586549049336,
+        "risk_reduction": 0.4783470452956696,
+        "failure_rate_after": 0.0,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.014922535460338282,
+        "predicted_risk_after_interval": [
+          0.012059232836384387,
+          0.017896247057637267
+        ]
+      },
+      "baselines": {
+        "naive_shap": {
+          "action": "Damp vibration (remove the vibration signal's noise component).",
+          "blamed": "vibration",
+          "cost": 3.0,
+          "true_risk_after": 0.4791608039505746,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.5,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": null,
+          "predicted_risk_after_interval": null
+        },
+        "actionable_shap": {
+          "action": "Change the tool.",
+          "blamed": "tool_wear",
+          "cost": 8.0,
+          "true_risk_after": 0.0008137586549049336,
+          "risk_reduction": 0.4783470452956696,
+          "failure_rate_after": 0.0,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.0030994743574410677,
+          "predicted_risk_after_interval": null
+        },
+        "counterfactual": {
+          "action": "Change the tool. XGBoost predicts failure risk drops from 65.7% to 0.3% (cost 8.0).",
+          "blamed": "tool_wear",
+          "cost": 8.0,
+          "true_risk_after": 0.0008137586549049336,
+          "risk_reduction": 0.4783470452956696,
+          "failure_rate_after": 0.0,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.0030994743574410677,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "tie",
+      "winner_by_baseline": {
+        "naive_shap": "causaltwin",
+        "actionable_shap": "tie",
+        "counterfactual": "tie"
+      }
+    },
+    {
+      "case_id": 27,
+      "scenario": "tool_wear",
+      "seed": 7400,
+      "step": 1740,
+      "true_risk_no_action": 0.2391059193811299,
+      "failure_rate_no_action": 0.25,
+      "twin_risk_no_action": 0.19692917811205848,
+      "twin_risk_no_action_interval": [
+        0.1406943154895804,
+        0.32052122420245055
+      ],
+      "causaltwin": {
+        "action": "coolant_flow +25%, lube_rate +20%",
+        "blamed": "tool_wear",
+        "cost": 2.8500000000000005,
+        "true_risk_after": 0.09425191879250447,
+        "risk_reduction": 0.14485400058862544,
+        "failure_rate_after": 0.0,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.07880919615131766,
+        "predicted_risk_after_interval": [
+          0.05615400828648416,
+          0.12199563518117135
+        ]
+      },
+      "baselines": {
+        "naive_shap": {
+          "action": "Damp vibration (remove the vibration signal's noise component).",
+          "blamed": "vibration",
+          "cost": 3.0,
+          "true_risk_after": 0.2391059193811299,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.25,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": null,
+          "predicted_risk_after_interval": null
+        },
+        "actionable_shap": {
+          "action": "Change the tool.",
+          "blamed": "tool_wear",
+          "cost": 8.0,
+          "true_risk_after": 0.0007270016663187551,
+          "risk_reduction": 0.23837891771481115,
+          "failure_rate_after": 0.0,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.0007705303141847253,
+          "predicted_risk_after_interval": null
+        },
+        "counterfactual": {
+          "action": "Change the tool. XGBoost predicts failure risk drops from 40.3% to 0.1% (cost 8.0).",
+          "blamed": "tool_wear",
+          "cost": 8.0,
+          "true_risk_after": 0.0007270016663187551,
+          "risk_reduction": 0.23837891771481115,
+          "failure_rate_after": 0.0,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.0007705303141847253,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "baseline",
+      "winner_by_baseline": {
+        "naive_shap": "causaltwin",
+        "actionable_shap": "baseline",
+        "counterfactual": "baseline"
+      }
+    },
+    {
+      "case_id": 28,
+      "scenario": "tool_wear",
+      "seed": 7400,
+      "step": 2168,
+      "true_risk_no_action": 0.21210529904443903,
+      "failure_rate_no_action": 0.0,
+      "twin_risk_no_action": 0.1326320627581182,
+      "twin_risk_no_action_interval": [
+        0.09665787614308576,
+        0.21722005110753922
+      ],
+      "causaltwin": {
+        "action": "coolant_flow +5%, lube_rate +30%",
+        "blamed": "ambient_temp -> coolant_temp -> bearing_temp",
+        "cost": 2.6500000000000012,
+        "true_risk_after": 0.13372641048751518,
+        "risk_reduction": 0.07837888855692385,
+        "failure_rate_after": 0.0,
+        "success": false,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.07637566980457879,
+        "predicted_risk_after_interval": [
+          0.0543411409980673,
+          0.12437548037230624
+        ]
+      },
+      "baselines": {
+        "naive_shap": {
+          "action": "ambient_temp cannot be controlled; no action.",
+          "blamed": "ambient_temp",
+          "cost": 0.0,
+          "true_risk_after": 0.21210529904443903,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.0,
+          "success": false,
+          "no_action": true,
+          "worse_than_no_action": false,
+          "false_reassurance": true,
+          "predicted_risk_after": null,
+          "predicted_risk_after_interval": null
+        },
+        "actionable_shap": {
+          "action": "Change the tool.",
+          "blamed": "tool_wear",
+          "cost": 8.0,
+          "true_risk_after": 0.0022174927715286064,
+          "risk_reduction": 0.20988780627291043,
+          "failure_rate_after": 0.0,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.0007789959199726582,
+          "predicted_risk_after_interval": null
+        },
+        "counterfactual": {
+          "action": "Change load_pct from 56.8 to 54 (-5%); lube_rate from 0.795 to 0.993 (+25%). XGBoost predicts failure risk drops from 21.3% to 8.0% (cost 7.0).",
+          "blamed": "load_pct + lube_rate",
+          "cost": 7.000000000000002,
+          "true_risk_after": 0.1255996544304692,
+          "risk_reduction": 0.08650564461396984,
+          "failure_rate_after": 0.0,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.07972979545593262,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "tie",
+      "winner_by_baseline": {
+        "naive_shap": "causaltwin",
+        "actionable_shap": "baseline",
+        "counterfactual": "tie"
+      }
+    },
+    {
+      "case_id": 29,
+      "scenario": "tool_wear",
+      "seed": 7400,
+      "step": 2636,
+      "true_risk_no_action": 0.2205038326133532,
+      "failure_rate_no_action": 0.25,
+      "twin_risk_no_action": 0.14698935834544144,
+      "twin_risk_no_action_interval": [
+        0.10269805406905366,
+        0.24216277967634586
+      ],
+      "causaltwin": {
+        "action": "spindle_speed -10%, coolant_flow +5%",
+        "blamed": "ambient_temp -> coolant_temp -> bearing_temp",
+        "cost": 5.250000000000001,
+        "true_risk_after": 0.11230196718652348,
+        "risk_reduction": 0.10820186542682973,
+        "failure_rate_after": 0.0,
+        "success": false,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.07891205188539532,
+        "predicted_risk_after_interval": [
+          0.054308522123511685,
+          0.12961200559645436
+        ]
+      },
+      "baselines": {
+        "naive_shap": {
+          "action": "Damp vibration (remove the vibration signal's noise component).",
+          "blamed": "vibration",
+          "cost": 3.0,
+          "true_risk_after": 0.2205038326133532,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.25,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": null,
+          "predicted_risk_after_interval": null
+        },
+        "actionable_shap": {
+          "action": "Change load_pct from 69.9 to 62.9 (-10%).",
+          "blamed": "load_pct",
+          "cost": 10.000000000000002,
+          "true_risk_after": 0.1924378501004699,
+          "risk_reduction": 0.02806598251288331,
+          "failure_rate_after": 0.125,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.05935997888445854,
+          "predicted_risk_after_interval": null
+        },
+        "counterfactual": {
+          "action": "No action (its model predicts low risk): XGBoost predicts 8.8% failure risk, at or below the 10% target.",
+          "blamed": "none",
+          "cost": 0.0,
+          "true_risk_after": 0.2205038326133532,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.25,
+          "success": false,
+          "no_action": true,
+          "worse_than_no_action": false,
+          "false_reassurance": true,
+          "predicted_risk_after": 0.08802320063114166,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "causaltwin",
+      "winner_by_baseline": {
+        "naive_shap": "causaltwin",
+        "actionable_shap": "causaltwin",
+        "counterfactual": "causaltwin"
+      }
+    }
+  ],
+  "calibration": {
+    "n_cases": 30,
+    "no_action": {
+      "n_cases": 30,
+      "mean_predicted": 0.3081217087224547,
+      "mean_true": 0.3041404116551862,
+      "mean_error": 0.003981297067268328,
+      "mean_absolute_error": 0.0404551377294138,
+      "interval_coverage": 0.9,
+      "n_below_interval": 3,
+      "n_above_interval": 0,
+      "correlation": 0.9562808659817956
+    },
+    "after_action": {
+      "n_cases": 30,
+      "mean_predicted": 0.035226782894998775,
+      "mean_true": 0.037548351198736105,
+      "mean_error": -0.0023215683037373365,
+      "mean_absolute_error": 0.010605020699319151,
+      "interval_coverage": 0.43333333333333335,
+      "n_below_interval": 16,
+      "n_above_interval": 1,
+      "correlation": 0.9679483654493047
+    },
+    "after_action_by_kind": {
+      "tool_change": {
+        "n_cases": 19,
+        "mean_predicted": 0.011283937151786114,
+        "mean_true": 0.004744369471063627,
+        "mean_error": 0.006539567680722486,
+        "mean_absolute_error": 0.006539567680722486,
+        "interval_coverage": 0.15789473684210525,
+        "n_below_interval": 16,
+        "n_above_interval": 0,
+        "correlation": 0.9095236503264498
+      },
+      "levers": {
+        "n_cases": 11,
+        "mean_predicted": 0.07658260736054788,
+        "mean_true": 0.09420977418289765,
+        "mean_error": -0.017627166822349757,
+        "mean_absolute_error": 0.017627166822349757,
+        "interval_coverage": 0.9090909090909091,
+        "n_below_interval": 0,
+        "n_above_interval": 1,
+        "correlation": 0.22390240650549256
+      }
+    }
+  },
+  "baseline_accuracy": {
+    "target": "failure within the next 30 steps",
+    "n_train": 47121,
+    "n_test": 11781,
+    "positive_rate_test": 0.04329004329004329,
+    "auc": 0.906205757966393,
+    "threshold": 0.3465327453134049,
+    "precision": 0.3007380073800738,
+    "recall": 0.3196078431372549,
+    "f1": 0.30988593155893535,
+    "training_seconds": 0.27948739199996453
+  },
+  "graph_recovery": {
+    "graph_recovery_with_failure": {
+      "n_true_edges": 15,
+      "n_found_edges": 15,
+      "true_positives": 15,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "lag_accuracy": 1.0,
+      "structural_hamming_distance": 0,
+      "missed_edges": [],
+      "extra_edges": [],
+      "wrong_lags": []
+    },
+    "graph_recovery_without_failure": {
+      "n_true_edges": 13,
+      "n_found_edges": 13,
+      "true_positives": 13,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "lag_accuracy": 1.0,
+      "structural_hamming_distance": 0,
+      "missed_edges": [],
+      "extra_edges": [],
+      "wrong_lags": []
+    }
+  },
+  "timing_seconds": {
+    "situation_search": 3.7435842999998385,
+    "total": 12.217096887000025
+  }
+}

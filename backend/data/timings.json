@@ -1,0 +1,112 @@
+{
+  "source": "scripts/measure_timings.py",
+  "machine": {
+    "system": "Linux",
+    "processor": "x86_64",
+    "logical_cpus": 16,
+    "python": "3.11.18"
+  },
+  "note": "Laptop timings vary up to about 3x with CPU throttling (see the Phase 2 report).",
+  "operations": [
+    {
+      "key": "simulate",
+      "operation": "Simulate 20,000 steps",
+      "runs": 3,
+      "median_ms": 279.1,
+      "max_ms": 308.7,
+      "budget_ms": 2000.0,
+      "within_budget": true,
+      "note": "normal scenario, sensors, events and ground truth"
+    },
+    {
+      "key": "discovery",
+      "operation": "Causal discovery on one 3,000-step window",
+      "runs": 3,
+      "median_ms": 745.9,
+      "max_ms": 750.2,
+      "budget_ms": 3000.0,
+      "within_budget": true,
+      "note": "PCMCI on the window plus the failure-cause screen; warm worker processes"
+    },
+    {
+      "key": "fit_model",
+      "operation": "Fit the causal model",
+      "runs": 3,
+      "median_ms": 69.5,
+      "max_ms": 70.2,
+      "budget_ms": 1000.0,
+      "within_budget": true,
+      "note": "Ridge and logistic equations"
+    },
+    {
+      "key": "what_if",
+      "operation": "One what-if simulation (200 rollouts)",
+      "runs": 20,
+      "median_ms": 6.7,
+      "max_ms": 7.5,
+      "budget_ms": 200.0,
+      "within_budget": true,
+      "note": "30-step horizon, with the paired no-intervention baseline"
+    },
+    {
+      "key": "recommend",
+      "operation": "Recommendation search",
+      "runs": 5,
+      "median_ms": 138.5,
+      "max_ms": 197.0,
+      "budget_ms": 1000.0,
+      "within_budget": true,
+      "note": "about 870 candidates plus the top-5 re-check, at the demo's high-risk state"
+    },
+    {
+      "key": "what_if",
+      "operation": "One what-if simulation, cloud service (200 rollouts)",
+      "runs": 20,
+      "median_ms": 5.6,
+      "max_ms": 7.1,
+      "budget_ms": 200.0,
+      "within_budget": true,
+      "note": "second domain, 30-step horizon"
+    },
+    {
+      "key": "recommend",
+      "operation": "Recommendation search, cloud service",
+      "runs": 5,
+      "median_ms": 31.2,
+      "max_ms": 71.4,
+      "budget_ms": 1000.0,
+      "within_budget": true,
+      "note": "203 candidates (two levers, no tool change) plus the top-5 re-check"
+    },
+    {
+      "key": "benchmark",
+      "operation": "Cloud service check (graph recovery and smaller benchmark)",
+      "runs": 1,
+      "median_ms": 4507.5,
+      "max_ms": 4507.5,
+      "budget_ms": 60000.0,
+      "within_budget": true,
+      "note": "cached models; scripts/run_cloud.py"
+    },
+    {
+      "key": "baseline_fit",
+      "operation": "Baseline XGBoost training",
+      "runs": 2,
+      "median_ms": 289.6,
+      "max_ms": 310.4,
+      "budget_ms": 10000.0,
+      "within_budget": true,
+      "note": "evaluation fit plus final fit, 60,000 rows"
+    },
+    {
+      "key": "benchmark",
+      "operation": "Full benchmark (30 cases)",
+      "runs": 1,
+      "median_ms": 13575.4,
+      "max_ms": 13575.4,
+      "budget_ms": 60000.0,
+      "within_budget": true,
+      "note": "cached models; results are cached afterwards"
+    }
+  ]
+}

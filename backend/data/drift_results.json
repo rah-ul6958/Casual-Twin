@@ -1,0 +1,317 @@
+{
+  "faults": [
+    {
+      "fault": "coolant_filter_clog",
+      "seed": 11,
+      "fault_step": 3000,
+      "false_alarms_before_fault": 0,
+      "detected_step": 3002,
+      "confirmed_step": 3602,
+      "equation": "coolant_temp",
+      "rediscovery_attempts": 1,
+      "status": "confirmed",
+      "edge_changes": [
+        {
+          "cause": "coolant_flow",
+          "effect": "coolant_temp",
+          "change": "weakened",
+          "old_coefficient": -0.1338693763761123,
+          "new_coefficient": -0.03304120838143254,
+          "new_interval": [
+            -0.04296213477876633,
+            -0.020537076298719745
+          ],
+          "explanation": "coolant_flow no longer strongly controls coolant_temp: its effect fell from -0.134 to -0.033 (75% weaker)."
+        }
+      ],
+      "explanation": [
+        "coolant_flow no longer strongly controls coolant_temp: its effect fell from -0.134 to -0.033 (75% weaker).",
+        "The causal graph was rewired and the equations refitted on the recent data."
+      ],
+      "detection_delay_steps": 2,
+      "rewire_delay_steps": 602
+    },
+    {
+      "fault": "coolant_filter_clog",
+      "seed": 12,
+      "fault_step": 3000,
+      "false_alarms_before_fault": 1,
+      "detected_step": 3004,
+      "confirmed_step": 3604,
+      "equation": "coolant_temp",
+      "rediscovery_attempts": 1,
+      "status": "confirmed",
+      "edge_changes": [
+        {
+          "cause": "coolant_flow",
+          "effect": "coolant_temp",
+          "change": "weakened",
+          "old_coefficient": -0.1338693763761123,
+          "new_coefficient": -0.035406765557281006,
+          "new_interval": [
+            -0.03973458767392123,
+            -0.020021234688718637
+          ],
+          "explanation": "coolant_flow no longer strongly controls coolant_temp: its effect fell from -0.134 to -0.0354 (74% weaker)."
+        }
+      ],
+      "explanation": [
+        "coolant_flow no longer strongly controls coolant_temp: its effect fell from -0.134 to -0.0354 (74% weaker).",
+        "The causal graph was rewired and the equations refitted on the recent data."
+      ],
+      "detection_delay_steps": 4,
+      "rewire_delay_steps": 604
+    },
+    {
+      "fault": "coolant_filter_clog",
+      "seed": 13,
+      "fault_step": 3000,
+      "false_alarms_before_fault": 0,
+      "detected_step": 3003,
+      "confirmed_step": 3603,
+      "equation": "coolant_temp",
+      "rediscovery_attempts": 1,
+      "status": "confirmed",
+      "edge_changes": [
+        {
+          "cause": "coolant_flow",
+          "effect": "coolant_temp",
+          "change": "weakened",
+          "old_coefficient": -0.1338693763761123,
+          "new_coefficient": -0.031584473887685705,
+          "new_interval": [
+            -0.034677359507902884,
+            -0.022783011383022744
+          ],
+          "explanation": "coolant_flow no longer strongly controls coolant_temp: its effect fell from -0.134 to -0.0316 (76% weaker)."
+        }
+      ],
+      "explanation": [
+        "coolant_flow no longer strongly controls coolant_temp: its effect fell from -0.134 to -0.0316 (76% weaker).",
+        "The causal graph was rewired and the equations refitted on the recent data."
+      ],
+      "detection_delay_steps": 3,
+      "rewire_delay_steps": 603
+    },
+    {
+      "fault": "lube_leak",
+      "seed": 11,
+      "fault_step": 3000,
+      "false_alarms_before_fault": 0,
+      "detected_step": 3003,
+      "confirmed_step": 3603,
+      "equation": "bearing_temp",
+      "rediscovery_attempts": 1,
+      "status": "confirmed",
+      "edge_changes": [
+        {
+          "cause": "lube_rate",
+          "effect": "bearing_temp",
+          "change": "removed",
+          "old_coefficient": -2.2751249242207408,
+          "new_coefficient": 0.2115576300360768,
+          "new_interval": [
+            0.02148875950328277,
+            0.3431781936494227
+          ],
+          "explanation": "lube_rate no longer affects bearing_temp (effect -2.28 -> +0.212)."
+        }
+      ],
+      "explanation": [
+        "lube_rate no longer affects bearing_temp (effect -2.28 -> +0.212).",
+        "The causal graph was rewired and the equations refitted on the recent data."
+      ],
+      "detection_delay_steps": 3,
+      "rewire_delay_steps": 603
+    },
+    {
+      "fault": "lube_leak",
+      "seed": 12,
+      "fault_step": 3000,
+      "false_alarms_before_fault": 1,
+      "detected_step": 3003,
+      "confirmed_step": 3603,
+      "equation": "bearing_temp",
+      "rediscovery_attempts": 1,
+      "status": "confirmed",
+      "edge_changes": [
+        {
+          "cause": "lube_rate",
+          "effect": "bearing_temp",
+          "change": "removed",
+          "old_coefficient": -2.2751249242207408,
+          "new_coefficient": 0.026978720091741,
+          "new_interval": [
+            -0.2994636058399533,
+            0.2625392449955769
+          ],
+          "explanation": "lube_rate no longer affects bearing_temp (effect -2.28 -> +0.027)."
+        }
+      ],
+      "explanation": [
+        "lube_rate no longer affects bearing_temp (effect -2.28 -> +0.027).",
+        "The causal graph was rewired and the equations refitted on the recent data."
+      ],
+      "detection_delay_steps": 3,
+      "rewire_delay_steps": 603
+    },
+    {
+      "fault": "lube_leak",
+      "seed": 13,
+      "fault_step": 3000,
+      "false_alarms_before_fault": 0,
+      "detected_step": 3003,
+      "confirmed_step": 3603,
+      "equation": "bearing_temp",
+      "rediscovery_attempts": 1,
+      "status": "confirmed",
+      "edge_changes": [
+        {
+          "cause": "lube_rate",
+          "effect": "bearing_temp",
+          "change": "removed",
+          "old_coefficient": -2.2751249242207408,
+          "new_coefficient": 0.03863964571492748,
+          "new_interval": [
+            -0.12499142480073812,
+            0.34437690536753013
+          ],
+          "explanation": "lube_rate no longer affects bearing_temp (effect -2.28 -> +0.0386)."
+        }
+      ],
+      "explanation": [
+        "lube_rate no longer affects bearing_temp (effect -2.28 -> +0.0386).",
+        "The causal graph was rewired and the equations refitted on the recent data."
+      ],
+      "detection_delay_steps": 3,
+      "rewire_delay_steps": 603
+    },
+    {
+      "fault": "bearing_damage",
+      "seed": 11,
+      "fault_step": 3000,
+      "false_alarms_before_fault": 0,
+      "detected_step": 3003,
+      "confirmed_step": 3603,
+      "equation": "bearing_temp",
+      "rediscovery_attempts": 1,
+      "status": "confirmed",
+      "edge_changes": [
+        {
+          "cause": "motor_current",
+          "effect": "bearing_temp",
+          "change": "strengthened",
+          "old_coefficient": 0.14417042642317324,
+          "new_coefficient": 0.24457273203183874,
+          "new_interval": [
+            0.2240218455247649,
+            0.2667854598276351
+          ],
+          "explanation": "motor_current now drives bearing_temp more strongly: effect +0.144 -> +0.245 (70% stronger)."
+        }
+      ],
+      "explanation": [
+        "motor_current now drives bearing_temp more strongly: effect +0.144 -> +0.245 (70% stronger).",
+        "The causal graph was rewired and the equations refitted on the recent data."
+      ],
+      "detection_delay_steps": 3,
+      "rewire_delay_steps": 603
+    },
+    {
+      "fault": "bearing_damage",
+      "seed": 12,
+      "fault_step": 3000,
+      "false_alarms_before_fault": 1,
+      "detected_step": 3003,
+      "confirmed_step": 4210,
+      "equation": "bearing_temp",
+      "rediscovery_attempts": 2,
+      "status": "confirmed",
+      "edge_changes": [
+        {
+          "cause": "motor_current",
+          "effect": "bearing_temp",
+          "change": "strengthened",
+          "old_coefficient": 0.14417042642317324,
+          "new_coefficient": 0.24457713416106003,
+          "new_interval": [
+            0.23745426072334438,
+            0.2619508950928192
+          ],
+          "explanation": "motor_current now drives bearing_temp more strongly: effect +0.144 -> +0.245 (70% stronger)."
+        }
+      ],
+      "explanation": [
+        "motor_current now drives bearing_temp more strongly: effect +0.144 -> +0.245 (70% stronger).",
+        "The causal graph was rewired and the equations refitted on the recent data."
+      ],
+      "detection_delay_steps": 3,
+      "rewire_delay_steps": 1210
+    },
+    {
+      "fault": "bearing_damage",
+      "seed": 13,
+      "fault_step": 3000,
+      "false_alarms_before_fault": 0,
+      "detected_step": 3003,
+      "confirmed_step": 3603,
+      "equation": "bearing_temp",
+      "rediscovery_attempts": 1,
+      "status": "confirmed",
+      "edge_changes": [
+        {
+          "cause": "motor_current",
+          "effect": "bearing_temp",
+          "change": "strengthened",
+          "old_coefficient": 0.14417042642317324,
+          "new_coefficient": 0.22284519702329558,
+          "new_interval": [
+            0.21377996169530863,
+            0.23583127624487327
+          ],
+          "explanation": "motor_current now drives bearing_temp more strongly: effect +0.144 -> +0.223 (55% stronger)."
+        }
+      ],
+      "explanation": [
+        "motor_current now drives bearing_temp more strongly: effect +0.144 -> +0.223 (55% stronger).",
+        "The causal graph was rewired and the equations refitted on the recent data."
+      ],
+      "detection_delay_steps": 3,
+      "rewire_delay_steps": 603
+    }
+  ],
+  "false_alarms": [
+    {
+      "scenario": "normal",
+      "seed": 11,
+      "n_steps": 20000,
+      "suspected_alarms": 1,
+      "wrongly_confirmed_changes": 0,
+      "alarm_steps": [
+        19984
+      ]
+    },
+    {
+      "scenario": "normal",
+      "seed": 12,
+      "n_steps": 20000,
+      "suspected_alarms": 2,
+      "wrongly_confirmed_changes": 0,
+      "alarm_steps": [
+        1473,
+        11768
+      ]
+    },
+    {
+      "scenario": "normal",
+      "seed": 13,
+      "n_steps": 20000,
+      "suspected_alarms": 2,
+      "wrongly_confirmed_changes": 0,
+      "alarm_steps": [
+        11848,
+        13812
+      ]
+    }
+  ]
+}

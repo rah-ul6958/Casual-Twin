@@ -1,0 +1,60 @@
+{
+  "source": "scripts/load_test.py",
+  "base_url": "http://localhost:8000",
+  "viewers": 25,
+  "session_ids": true,
+  "max_sessions": 4,
+  "seconds": 64.2,
+  "requests": {
+    "GET /metrics": {
+      "count": 445,
+      "median_ms": 128.9,
+      "p95_ms": 321.2,
+      "max_ms": 784.9,
+      "statuses": {
+        "200": 445
+      }
+    },
+    "GET /recommend": {
+      "count": 33,
+      "median_ms": 69.0,
+      "p95_ms": 8263.8,
+      "max_ms": 8407.2,
+      "statuses": {
+        "503": 21,
+        "200": 12
+      }
+    },
+    "POST /whatif": {
+      "count": 33,
+      "median_ms": 93.2,
+      "p95_ms": 631.0,
+      "max_ms": 635.8,
+      "statuses": {
+        "200": 9,
+        "503": 24
+      }
+    }
+  },
+  "websocket": {
+    "messages": 7186,
+    "messages_per_viewer_per_second": 4.5,
+    "failed_connections": 0
+  },
+  "live_loop": {
+    "steps": 93,
+    "steps_per_second": 1.45,
+    "target_steps_per_second": 5.0
+  },
+  "simulations": {
+    "private_viewers": 4,
+    "shared_viewers": 21,
+    "private_steps_per_second": [
+      1.79,
+      1.83,
+      1.86,
+      1.95
+    ],
+    "shared_steps_per_second": 1.6
+  }
+}

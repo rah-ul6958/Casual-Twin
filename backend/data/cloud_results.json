@@ -1,0 +1,793 @@
+{
+  "source": "Cloud simulator ground truth (benchmark judged by the real simulator)",
+  "domain": "cloud",
+  "settings": {
+    "training_seed": 3101,
+    "tuning_seed": 3901,
+    "benchmark_seed_base": 9100,
+    "scenarios": [
+      "traffic_spike",
+      "under_provisioned",
+      "cache_degradation"
+    ],
+    "situations_per_scenario": 4,
+    "seeds_per_situation": 8,
+    "horizon_steps": 30,
+    "target_risk": 0.1,
+    "selection_rule": "margin",
+    "min_true_risk": 0.15,
+    "baselines": [
+      "counterfactual"
+    ],
+    "success": "true risk after the action <= target"
+  },
+  "training": {
+    "rows": 60000,
+    "outages": 172
+  },
+  "graph_recovery": {
+    "with_failure": {
+      "n_true_edges": 9,
+      "n_found_edges": 9,
+      "true_positives": 9,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "lag_accuracy": 1.0,
+      "structural_hamming_distance": 0,
+      "missed_edges": [],
+      "extra_edges": [],
+      "wrong_lags": []
+    },
+    "without_failure": {
+      "n_true_edges": 8,
+      "n_found_edges": 8,
+      "true_positives": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "lag_accuracy": 1.0,
+      "structural_hamming_distance": 0,
+      "missed_edges": [],
+      "extra_edges": [],
+      "wrong_lags": []
+    }
+  },
+  "symptom_check": {
+    "symptom": "log_volume",
+    "discovered_failure_causes": [
+      "error_rate"
+    ],
+    "symptom_is_discovered_cause": false,
+    "symptom_failure_correlation": 0.38217382217448864,
+    "symptoms": [
+      "log_volume"
+    ],
+    "symptom_is_listed": true,
+    "predicted_risk_change_when_symptom_halved": 0.0,
+    "passed": true
+  },
+  "n_cases": 12,
+  "summary": {
+    "causaltwin": {
+      "success_rate": 0.75,
+      "n_success": 9,
+      "mean_risk_reduction": 0.1124228648057347,
+      "mean_true_risk_after": 0.10311675040925466,
+      "mean_failure_rate_after": 0.125,
+      "mean_cost": 11.143363306239129,
+      "blamed": {
+        "latency_ms -> error_rate": 2,
+        "cpu_util -> queue_depth -> latency_ms -> error_rate": 8,
+        "none": 1,
+        "queue_depth -> latency_ms -> error_rate": 1
+      },
+      "n_no_action": 0,
+      "n_worse_than_no_action": 0,
+      "cases_worse_than_no_action": [],
+      "n_false_reassurance": 0,
+      "cases_false_reassurance": []
+    },
+    "counterfactual": {
+      "success_rate": 0.25,
+      "n_success": 3,
+      "mean_risk_reduction": 0.06305664791943778,
+      "mean_true_risk_after": 0.15248296729555158,
+      "mean_failure_rate_after": 0.13541666666666666,
+      "mean_cost": 5.8500000000000005,
+      "blamed": {
+        "cache_hit_rate + replica_count": 7,
+        "cache_hit_rate": 4,
+        "none": 1
+      },
+      "n_no_action": 1,
+      "n_worse_than_no_action": 1,
+      "cases_worse_than_no_action": [
+        2
+      ],
+      "n_false_reassurance": 1,
+      "cases_false_reassurance": [
+        11
+      ]
+    },
+    "mean_true_risk_no_action": 0.2155396152149894,
+    "wins": {
+      "causaltwin": 10,
+      "tie": 2
+    },
+    "cases_where_causaltwin_is_worse": []
+  },
+  "per_scenario": {
+    "traffic_spike": {
+      "n": 4,
+      "causaltwin_success": 0.75,
+      "baseline_success": 0.0
+    },
+    "under_provisioned": {
+      "n": 4,
+      "causaltwin_success": 1.0,
+      "baseline_success": 0.5
+    },
+    "cache_degradation": {
+      "n": 4,
+      "causaltwin_success": 0.5,
+      "baseline_success": 0.25
+    }
+  },
+  "cases": [
+    {
+      "case_id": 0,
+      "scenario": "traffic_spike",
+      "seed": 9100,
+      "step": 1365,
+      "true_risk_no_action": 0.21318666751493168,
+      "failure_rate_no_action": 0.125,
+      "twin_risk_no_action": 0.250020527565105,
+      "twin_risk_no_action_interval": [
+        0.15155239083486488,
+        0.35588392414809694
+      ],
+      "causaltwin": {
+        "action": "cache_hit_rate +30%, replica_count +30%",
+        "blamed": "latency_ms -> error_rate",
+        "cost": 13.500000000000005,
+        "true_risk_after": 0.07733914403892651,
+        "risk_reduction": 0.13584752347600515,
+        "failure_rate_after": 0.125,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.08118290566018654,
+        "predicted_risk_after_interval": [
+          0.04635940621529413,
+          0.1332322413153124
+        ]
+      },
+      "baselines": {
+        "counterfactual": {
+          "action": "Change cache_hit_rate from 58.2 to 66.9 (+15%); replica_count from 5.65 to 6.21 (+10%). XGBoost predicts failure risk drops from 23.9% to 7.0% (cost 5.2).",
+          "blamed": "cache_hit_rate + replica_count",
+          "cost": 5.25,
+          "true_risk_after": 0.13215175337269408,
+          "risk_reduction": 0.0810349141422376,
+          "failure_rate_after": 0.125,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.06951175630092621,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "causaltwin",
+      "winner_by_baseline": {
+        "counterfactual": "causaltwin"
+      }
+    },
+    {
+      "case_id": 1,
+      "scenario": "traffic_spike",
+      "seed": 9100,
+      "step": 2621,
+      "true_risk_no_action": 0.21299320404458738,
+      "failure_rate_no_action": 0.125,
+      "twin_risk_no_action": 0.22610868410092844,
+      "twin_risk_no_action_interval": [
+        0.13962810503441678,
+        0.3219126599568802
+      ],
+      "causaltwin": {
+        "action": "cache_hit_rate +30%, replica_count +30%",
+        "blamed": "cpu_util -> queue_depth -> latency_ms -> error_rate",
+        "cost": 13.500000000000004,
+        "true_risk_after": 0.07539254420590046,
+        "risk_reduction": 0.1376006598386869,
+        "failure_rate_after": 0.125,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.08389404262391204,
+        "predicted_risk_after_interval": [
+          0.04867589661530777,
+          0.1366901984462889
+        ]
+      },
+      "baselines": {
+        "counterfactual": {
+          "action": "Change cache_hit_rate from 62.4 to 67.4 (+8%). XGBoost predicts failure risk drops from 18.1% to 7.9% (cost 1.2).",
+          "blamed": "cache_hit_rate",
+          "cost": 1.1999999999999997,
+          "true_risk_after": 0.17025773872501243,
+          "risk_reduction": 0.04273546531957495,
+          "failure_rate_after": 0.125,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.07912459969520569,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "causaltwin",
+      "winner_by_baseline": {
+        "counterfactual": "causaltwin"
+      }
+    },
+    {
+      "case_id": 2,
+      "scenario": "traffic_spike",
+      "seed": 9100,
+      "step": 3815,
+      "true_risk_no_action": 0.15976830756213767,
+      "failure_rate_no_action": 0.125,
+      "twin_risk_no_action": 0.22449306257394852,
+      "twin_risk_no_action_interval": [
+        0.13599531203715656,
+        0.3248856984154527
+      ],
+      "causaltwin": {
+        "action": "cache_hit_rate +30%, replica_count +20%",
+        "blamed": "cpu_util -> queue_depth -> latency_ms -> error_rate",
+        "cost": 10.5,
+        "true_risk_after": 0.06421421781418697,
+        "risk_reduction": 0.0955540897479507,
+        "failure_rate_after": 0.125,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.07545354660874222,
+        "predicted_risk_after_interval": [
+          0.04451938681250913,
+          0.12441249904720428
+        ]
+      },
+      "baselines": {
+        "counterfactual": {
+          "action": "Change cache_hit_rate from 57.5 to 51.7 (-10%); replica_count from 8.29 to 9.12 (+10%). XGBoost predicts failure risk drops from 21.0% to 6.8% (cost 4.5).",
+          "blamed": "cache_hit_rate + replica_count",
+          "cost": 4.500000000000001,
+          "true_risk_after": 0.17170161193806044,
+          "risk_reduction": -0.01193330437592277,
+          "failure_rate_after": 0.125,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": true,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.06794088333845139,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "causaltwin",
+      "winner_by_baseline": {
+        "counterfactual": "causaltwin"
+      }
+    },
+    {
+      "case_id": 3,
+      "scenario": "traffic_spike",
+      "seed": 9100,
+      "step": 4989,
+      "true_risk_no_action": 0.22843085089224155,
+      "failure_rate_no_action": 0.125,
+      "twin_risk_no_action": 0.3002455022527257,
+      "twin_risk_no_action_interval": [
+        0.19022347211124557,
+        0.4155452112982473
+      ],
+      "causaltwin": {
+        "action": "cache_hit_rate +13%, replica_count +30%",
+        "blamed": "cpu_util -> queue_depth -> latency_ms -> error_rate",
+        "cost": 11.02035967486954,
+        "true_risk_after": 0.12462050784195022,
+        "risk_reduction": 0.10381034305029133,
+        "failure_rate_after": 0.125,
+        "success": false,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.1456021206216693,
+        "predicted_risk_after_interval": [
+          0.08797094893148866,
+          0.22650985002988588
+        ]
+      },
+      "baselines": {
+        "counterfactual": {
+          "action": "Change cache_hit_rate from 83.7 to 87.9 (+5%); replica_count from 4.7 to 6.11 (+30%). XGBoost predicts failure risk drops from 26.1% to 7.7% (cost 9.8).",
+          "blamed": "cache_hit_rate + replica_count",
+          "cost": 9.750000000000004,
+          "true_risk_after": 0.15661842703115214,
+          "risk_reduction": 0.07181242386108941,
+          "failure_rate_after": 0.125,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.07659559696912766,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "causaltwin",
+      "winner_by_baseline": {
+        "counterfactual": "causaltwin"
+      }
+    },
+    {
+      "case_id": 4,
+      "scenario": "under_provisioned",
+      "seed": 9200,
+      "step": 2791,
+      "true_risk_no_action": 0.15401602330245717,
+      "failure_rate_no_action": 0.125,
+      "twin_risk_no_action": 0.17952974419646334,
+      "twin_risk_no_action_interval": [
+        0.10953218959406723,
+        0.2611152472332205
+      ],
+      "causaltwin": {
+        "action": "cache_hit_rate +30%, replica_count +15%",
+        "blamed": "cpu_util -> queue_depth -> latency_ms -> error_rate",
+        "cost": 9.0,
+        "true_risk_after": 0.07403094898095255,
+        "risk_reduction": 0.07998507432150462,
+        "failure_rate_after": 0.125,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.07791017778539555,
+        "predicted_risk_after_interval": [
+          0.044574111434390495,
+          0.12931726631782842
+        ]
+      },
+      "baselines": {
+        "counterfactual": {
+          "action": "Change cache_hit_rate from 59.8 to 75.4 (+26%). XGBoost predicts failure risk drops from 19.8% to 7.9% (cost 3.9).",
+          "blamed": "cache_hit_rate",
+          "cost": 3.8999999999999986,
+          "true_risk_after": 0.09215687370366436,
+          "risk_reduction": 0.06185914959879281,
+          "failure_rate_after": 0.125,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.07912734895944595,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "causaltwin",
+      "winner_by_baseline": {
+        "counterfactual": "causaltwin"
+      }
+    },
+    {
+      "case_id": 5,
+      "scenario": "under_provisioned",
+      "seed": 9200,
+      "step": 3730,
+      "true_risk_no_action": 0.18768291092066414,
+      "failure_rate_no_action": 0.125,
+      "twin_risk_no_action": 0.24064115266403405,
+      "twin_risk_no_action_interval": [
+        0.14263124587406875,
+        0.34621741480165125
+      ],
+      "causaltwin": {
+        "action": "cache_hit_rate +30%, replica_count +25%",
+        "blamed": "latency_ms -> error_rate",
+        "cost": 12.000000000000004,
+        "true_risk_after": 0.07488051267728342,
+        "risk_reduction": 0.11280239824338072,
+        "failure_rate_after": 0.125,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.07943118330157843,
+        "predicted_risk_after_interval": [
+          0.046848092311435156,
+          0.12350276349199395
+        ]
+      },
+      "baselines": {
+        "counterfactual": {
+          "action": "Change cache_hit_rate from 59.7 to 68.6 (+15%); replica_count from 4.57 to 5.94 (+30%). XGBoost predicts failure risk drops from 37.5% to 8.0% (cost 11.2).",
+          "blamed": "cache_hit_rate + replica_count",
+          "cost": 11.25,
+          "true_risk_after": 0.0996671670097515,
+          "risk_reduction": 0.08801574391091263,
+          "failure_rate_after": 0.125,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.07960625737905502,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "causaltwin",
+      "winner_by_baseline": {
+        "counterfactual": "causaltwin"
+      }
+    },
+    {
+      "case_id": 6,
+      "scenario": "under_provisioned",
+      "seed": 9200,
+      "step": 4351,
+      "true_risk_no_action": 0.17092132940870272,
+      "failure_rate_no_action": 0.125,
+      "twin_risk_no_action": 0.1779161795738931,
+      "twin_risk_no_action_interval": [
+        0.10004489504866661,
+        0.2620481223786206
+      ],
+      "causaltwin": {
+        "action": "cache_hit_rate +28%",
+        "blamed": "none",
+        "cost": 4.200000000000001,
+        "true_risk_after": 0.08709076104634644,
+        "risk_reduction": 0.08383056836235628,
+        "failure_rate_after": 0.125,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.07757592232888778,
+        "predicted_risk_after_interval": [
+          0.0463374386409494,
+          0.11745884077646529
+        ]
+      },
+      "baselines": {
+        "counterfactual": {
+          "action": "Change cache_hit_rate from 58.2 to 65.2 (+12%). XGBoost predicts failure risk drops from 14.8% to 7.7% (cost 1.8).",
+          "blamed": "cache_hit_rate",
+          "cost": 1.7999999999999996,
+          "true_risk_after": 0.13185175021329631,
+          "risk_reduction": 0.039069579195406406,
+          "failure_rate_after": 0.125,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.07661496102809906,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "causaltwin",
+      "winner_by_baseline": {
+        "counterfactual": "causaltwin"
+      }
+    },
+    {
+      "case_id": 7,
+      "scenario": "under_provisioned",
+      "seed": 9200,
+      "step": 5664,
+      "true_risk_no_action": 0.1903464088415119,
+      "failure_rate_no_action": 0.125,
+      "twin_risk_no_action": 0.19973330418182172,
+      "twin_risk_no_action_interval": [
+        0.12099300524768819,
+        0.28991032701860625
+      ],
+      "causaltwin": {
+        "action": "cache_hit_rate +30%, replica_count +20%",
+        "blamed": "cpu_util -> queue_depth -> latency_ms -> error_rate",
+        "cost": 10.5,
+        "true_risk_after": 0.07745860369314861,
+        "risk_reduction": 0.1128878051483633,
+        "failure_rate_after": 0.125,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.07916133660656263,
+        "predicted_risk_after_interval": [
+          0.046112727877957276,
+          0.13142785835048476
+        ]
+      },
+      "baselines": {
+        "counterfactual": {
+          "action": "Change cache_hit_rate from 55.2 to 67.3 (+22%). XGBoost predicts failure risk drops from 20.1% to 7.9% (cost 3.3).",
+          "blamed": "cache_hit_rate",
+          "cost": 3.299999999999999,
+          "true_risk_after": 0.1192576254895289,
+          "risk_reduction": 0.07108878335198301,
+          "failure_rate_after": 0.125,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.07873189449310303,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "causaltwin",
+      "winner_by_baseline": {
+        "counterfactual": "causaltwin"
+      }
+    },
+    {
+      "case_id": 8,
+      "scenario": "cache_degradation",
+      "seed": 9300,
+      "step": 562,
+      "true_risk_no_action": 0.20346710875455282,
+      "failure_rate_no_action": 0.125,
+      "twin_risk_no_action": 0.2683869153350603,
+      "twin_risk_no_action_interval": [
+        0.1672880138081486,
+        0.37767482030796445
+      ],
+      "causaltwin": {
+        "action": "cache_hit_rate +30%, replica_count +30%",
+        "blamed": "cpu_util -> queue_depth -> latency_ms -> error_rate",
+        "cost": 13.5,
+        "true_risk_after": 0.09906978842557314,
+        "risk_reduction": 0.10439732032897968,
+        "failure_rate_after": 0.125,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.12103116517605268,
+        "predicted_risk_after_interval": [
+          0.07174250582485527,
+          0.20215155199104953
+        ]
+      },
+      "baselines": {
+        "counterfactual": {
+          "action": "Change cache_hit_rate from 53.4 to 66.8 (+25%); replica_count from 5.39 to 6.47 (+20%). XGBoost predicts failure risk drops from 37.2% to 9.1% (cost 9.7).",
+          "blamed": "cache_hit_rate + replica_count",
+          "cost": 9.749999999999996,
+          "true_risk_after": 0.11389276892291135,
+          "risk_reduction": 0.08957433983164147,
+          "failure_rate_after": 0.125,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.09127713739871979,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "causaltwin",
+      "winner_by_baseline": {
+        "counterfactual": "causaltwin"
+      }
+    },
+    {
+      "case_id": 9,
+      "scenario": "cache_degradation",
+      "seed": 9300,
+      "step": 2400,
+      "true_risk_no_action": 0.24212949486295948,
+      "failure_rate_no_action": 0.125,
+      "twin_risk_no_action": 0.3379472300100689,
+      "twin_risk_no_action_interval": [
+        0.2114147878019624,
+        0.4625020503879017
+      ],
+      "causaltwin": {
+        "action": "cache_hit_rate +30%, replica_count +30%",
+        "blamed": "queue_depth -> latency_ms -> error_rate",
+        "cost": 13.500000000000002,
+        "true_risk_after": 0.10493616063207709,
+        "risk_reduction": 0.1371933342308824,
+        "failure_rate_after": 0.125,
+        "success": false,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.12775482642840785,
+        "predicted_risk_after_interval": [
+          0.07565594578586443,
+          0.2077027355662375
+        ]
+      },
+      "baselines": {
+        "counterfactual": {
+          "action": "Change cache_hit_rate from 58.5 to 76.1 (+30%); replica_count from 5.04 to 6.55 (+30%). XGBoost predicts failure risk drops from 41.9% to 9.1% (cost 13.5).",
+          "blamed": "cache_hit_rate + replica_count",
+          "cost": 13.500000000000002,
+          "true_risk_after": 0.10493616063207709,
+          "risk_reduction": 0.1371933342308824,
+          "failure_rate_after": 0.125,
+          "success": false,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.09059030562639236,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "tie",
+      "winner_by_baseline": {
+        "counterfactual": "tie"
+      }
+    },
+    {
+      "case_id": 10,
+      "scenario": "cache_degradation",
+      "seed": 9300,
+      "step": 3910,
+      "true_risk_no_action": 0.16771808128281276,
+      "failure_rate_no_action": 0.125,
+      "twin_risk_no_action": 0.2062882858199236,
+      "twin_risk_no_action_interval": [
+        0.12312406976094004,
+        0.30381457999667044
+      ],
+      "causaltwin": {
+        "action": "cache_hit_rate +30%, replica_count +15%",
+        "blamed": "cpu_util -> queue_depth -> latency_ms -> error_rate",
+        "cost": 9.0,
+        "true_risk_after": 0.07354375266786273,
+        "risk_reduction": 0.09417432861495004,
+        "failure_rate_after": 0.125,
+        "success": true,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.0784095626275633,
+        "predicted_risk_after_interval": [
+          0.04599259421754658,
+          0.1252597808214288
+        ]
+      },
+      "baselines": {
+        "counterfactual": {
+          "action": "Change cache_hit_rate from 58.7 to 76.3 (+30%); replica_count from 5.31 to 5.58 (+5%). XGBoost predicts failure risk drops from 27.8% to 7.2% (cost 6.0).",
+          "blamed": "cache_hit_rate + replica_count",
+          "cost": 6.000000000000003,
+          "true_risk_after": 0.08148873531615734,
+          "risk_reduction": 0.08622934596665542,
+          "failure_rate_after": 0.125,
+          "success": true,
+          "no_action": false,
+          "worse_than_no_action": false,
+          "false_reassurance": false,
+          "predicted_risk_after": 0.07174744457006454,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "tie",
+      "winner_by_baseline": {
+        "counterfactual": "tie"
+      }
+    },
+    {
+      "case_id": 11,
+      "scenario": "cache_degradation",
+      "seed": 9300,
+      "step": 6007,
+      "true_risk_no_action": 0.455814995192313,
+      "failure_rate_no_action": 0.25,
+      "twin_risk_no_action": 0.11856650499943067,
+      "twin_risk_no_action_interval": [
+        0.06629846798636554,
+        0.21436037310976627
+      ],
+      "causaltwin": {
+        "action": "cache_hit_rate +30%, replica_count +30%",
+        "blamed": "cpu_util -> queue_depth -> latency_ms -> error_rate",
+        "cost": 13.500000000000002,
+        "true_risk_after": 0.30482406288684777,
+        "risk_reduction": 0.15099093230546523,
+        "failure_rate_after": 0.125,
+        "success": false,
+        "no_action": false,
+        "worse_than_no_action": false,
+        "false_reassurance": false,
+        "predicted_risk_after": 0.0989971488969558,
+        "predicted_risk_after_interval": [
+          0.05181064523054163,
+          0.19873275365327972
+        ]
+      },
+      "baselines": {
+        "counterfactual": {
+          "action": "No action (its model predicts low risk): XGBoost predicts 0.9% failure risk, at or below the 10% target.",
+          "blamed": "none",
+          "cost": 0.0,
+          "true_risk_after": 0.455814995192313,
+          "risk_reduction": 0.0,
+          "failure_rate_after": 0.25,
+          "success": false,
+          "no_action": true,
+          "worse_than_no_action": false,
+          "false_reassurance": true,
+          "predicted_risk_after": 0.009007880464196205,
+          "predicted_risk_after_interval": null
+        }
+      },
+      "winner": "causaltwin",
+      "winner_by_baseline": {
+        "counterfactual": "causaltwin"
+      }
+    }
+  ],
+  "calibration": {
+    "n_cases": 12,
+    "no_action": {
+      "n_cases": 12,
+      "mean_predicted": 0.2274897577727836,
+      "mean_true": 0.2155396152149894,
+      "mean_error": 0.011950142557794257,
+      "mean_absolute_error": 0.06815822425660799,
+      "interval_coverage": 0.9166666666666666,
+      "n_below_interval": 0,
+      "n_above_interval": 1,
+      "correlation": -0.3116526842892636
+    },
+    "after_action": {
+      "n_cases": 12,
+      "mean_predicted": 0.0938669948888262,
+      "mean_true": 0.10311675040925466,
+      "mean_error": -0.009249755520428482,
+      "mean_absolute_error": 0.02664053659746329,
+      "interval_coverage": 0.9166666666666666,
+      "n_below_interval": 0,
+      "n_above_interval": 1,
+      "correlation": 0.3094318027420665
+    },
+    "after_action_by_kind": {
+      "levers": {
+        "n_cases": 12,
+        "mean_predicted": 0.0938669948888262,
+        "mean_true": 0.10311675040925466,
+        "mean_error": -0.009249755520428482,
+        "mean_absolute_error": 0.02664053659746329,
+        "interval_coverage": 0.9166666666666666,
+        "n_below_interval": 0,
+        "n_above_interval": 1,
+        "correlation": 0.3094318027420665
+      }
+    }
+  },
+  "baseline_accuracy": {
+    "target": "failure within the next 30 steps",
+    "n_train": 46324,
+    "n_test": 11582,
+    "positive_rate_test": 0.08003798998445864,
+    "auc": 0.9110438854795168,
+    "threshold": 0.23044845473886136,
+    "precision": 0.39191073919107394,
+    "recall": 0.6062567421790723,
+    "f1": 0.47606946209233375,
+    "training_seconds": 0.26242576599997847
+  },
+  "timing_seconds": {
+    "situation_search": 2.9180930320003426,
+    "total": 4.230753955000182
+  }
+}

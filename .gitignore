@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+frontend/.vercel/
+
+# Environment (the documented examples are committed)
+.env
+.env.*
+!.env.example
+
+# Data cache (generated data is ignored, except the committed samples and true graph)
+backend/data/*
+!backend/data/samples/
+!backend/data/true_graph.json
+!backend/data/validation_results.json
+!backend/data/benchmark_results.json
+!backend/data/drift_results.json
+!backend/data/timings.json
+!backend/data/external/
+!backend/data/ai4i_results.json
+!backend/data/load_test.json
+!backend/data/selection_rule_comparison.json
+!backend/data/failure_model_comparison.json
+!backend/data/ai4i_diagnosis.json
+!backend/data/cloud_results.json
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
