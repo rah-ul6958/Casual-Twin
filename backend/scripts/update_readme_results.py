@@ -1,4 +1,4 @@
-"""Refresh the generated result tables in README.md and the docs from the result files.
+"""Refresh the generated result tables in README.md from the result files.
 
 Every number in these tables is read from a file that code produced:
     data/benchmark_results.json   scripts/run_benchmark.py --drift
@@ -43,9 +43,6 @@ TIMINGS_PATH = DATA_DIR / "timings.json"
 LOAD_TEST_PATH = DATA_DIR / "load_test.json"
 TARGET_FILES = [
     REPOSITORY_DIR / "README.md",
-    REPOSITORY_DIR / "docs" / "SLIDES_OUTLINE.md",
-    REPOSITORY_DIR / "docs" / "FINAL_AUDIT.md",
-    REPOSITORY_DIR / "docs" / "DEMO_SCRIPT.md",
 ]
 BLOCK_PATTERN = re.compile(r"(<!-- results:([a-z0-9_]+):start -->\n)(.*?)(<!-- results:\2:end -->)", re.DOTALL)
 
@@ -148,44 +145,6 @@ def headline_block(results: dict[str, dict[str, Any]]) -> str:
         f"causal graph rewired; median detection delay **{median_delay:g} steps "
         f"({median_delay * SECONDS_PER_STEP:g} s of machine time)**.\n"
     )
-
-
-def quote_block(results: dict[str, dict[str, Any]]) -> str:
-    """Sentences a presenter can say out loud, with the numbers filled in from the results."""
-    benchmark = results["benchmark"]
-    summary = benchmark["summary"]
-    total = benchmark["n_cases"]
-    main = summary["main_baseline"]
-    strongest = summary["baselines"][main]
-    ours = summary["causaltwin"]["n_success"]
-    theirs = strongest["n_success"]
-    reassured = _false_reassurance_risks(benchmark, main)
-    recovery = results["validation"]["graph_recovery_with_failure"]
-    faults = results["drift"]["faults"]
-    confirmed = sum(1 for run in faults if run["status"] == "confirmed")
-    false_links = recovery["n_found_edges"] - recovery["true_positives"]
-    delays = [
-        run["detection_delay_steps"] * SECONDS_PER_STEP for run in faults if run["detection_delay_steps"] is not None
-    ]
-    reassurance_text = (
-        f"in {len(reassured)} of the {total} it said no action was needed while the true risk was "
-        f"{_risk_range(reassured, spoken=True)}"
-        if reassured
-        else "it never said no action was needed while the risk was high"
-    )
-    first = (
-        f"We tested this on {total} high-risk moments in the simulator. CausalTwin's fix brought the true risk "
-        f"under the target in {ours} of {total}. The most thorough predictive baseline we built, XGBoost scoring "
-        f"the very same candidate actions, managed {theirs} of {total}: {reassurance_text}, and in "
-        f"{strongest['n_worse_than_no_action']} its change made the machine riskier than doing nothing. It cannot "
-        "know that changing a lever also changes the temperatures it reads."
-    )
-    second = (
-        f"The discovered graph found {recovery['true_positives']} of the {recovery['n_true_edges']} true "
-        f"cause-effect links with {false_links} false ones, and the twin detected {confirmed} of {len(faults)} "
-        f"injected machine faults within {min(delays):g} to {max(delays):g} seconds of machine time."
-    )
-    return f'> "{first}"\n>\n> "{second}"\n'
 
 
 def benchmark_block(results: dict[str, dict[str, Any]]) -> str:
@@ -310,78 +269,6 @@ def benchmark_block(results: dict[str, dict[str, Any]]) -> str:
         f"seeds each, {settings['horizon_steps']}-step horizon; benchmark run took "
         f"{benchmark['timing_seconds']['total']:.0f} s."
     )
-    return "\n".join(lines) + "\n"
-
-
-def straw_man_block(results: dict[str, dict[str, Any]]) -> str:
-    """Answer to "Is your baseline a straw man?": every baseline's numbers, the strongest one explained."""
-    benchmark = results["benchmark"]
-    summary = benchmark["summary"]
-    total = benchmark["n_cases"]
-    labels = summary["baseline_labels"]
-    order = _baseline_order(summary)
-    main = order[0]
-    ct = summary["causaltwin"]
-    lines = [
-        "| Method | Reached the target | Mean true risk after | Worse than doing nothing | No action while risk was "
-        "high |",
-        "|---|---|---|---|---|",
-        f"| CausalTwin | {ct['n_success']} / {total} | {_percent(ct['mean_true_risk_after'], 1)} | "
-        f"{ct['n_worse_than_no_action']} | {ct['n_false_reassurance']} |",
-    ]
-    for method in order:
-        row = summary["baselines"][method]
-        lines.append(
-            f"| {labels[method]} | {row['n_success']} / {total} | {_percent(row['mean_true_risk_after'], 1)} | "
-            f"{row['n_worse_than_no_action']} | {row['n_false_reassurance']} |"
-        )
-    strongest = summary["baselines"][main]
-    reassured = _false_reassurance_risks(benchmark, main)
-    wins = summary["wins"]
-    lines += [
-        "",
-        f"No action at all leaves a mean true risk of {_percent(summary['mean_true_risk_no_action'], 1)}. "
-        f"Head to head with {_short(labels[main])}, CausalTwin left a lower true risk in "
-        f"{wins.get('causaltwin', 0)} case(s), tied in {wins.get('tie', 0)} and was worse in "
-        f"{wins.get('baseline', 0)}.",
-    ]
-    best_method, best = _best_baseline_success(summary)
-    if best_method != main:
-        lines.append(
-            f"{_short(labels[best_method])} reached the target more often than {_short(labels[main])} "
-            f"({best['n_success']} against {strongest['n_success']}), but {_short(labels[main])} is the main "
-            f"comparison because it is the more capable method (it searches every action CausalTwin searches) and "
-            f"it left the lower mean true risk ({_percent(strongest['mean_true_risk_after'], 1)} against "
-            f"{_percent(best['mean_true_risk_after'], 1)}) and failure rate "
-            f"({_percent(strongest['mean_failure_rate_after'], 1)} against "
-            f"{_percent(best['mean_failure_rate_after'], 1)})."
-        )
-    if reassured:
-        lines.append(
-            f"{_short(labels[main])} said no action was needed in {len(reassured)} case(s) whose true risk was "
-            f"{_risk_range(reassured)}, and its change made things worse than doing nothing in "
-            f"{strongest['n_worse_than_no_action']}."
-        )
-    cases = benchmark["cases"]
-    lost = [case for case in cases if case["winner"] == "baseline"]
-    if lost:
-        both_reached = [case for case in lost if case["causaltwin"]["success"] and case["baselines"][main]["success"]]
-        cheaper = [case for case in lost if case["causaltwin"]["cost"] < case["baselines"][main]["cost"]]
-        lines.append(
-            f"In the {len(lost)} case(s) where {_short(labels[main])} left a lower true risk, both methods reached the "
-            f"target in {len(both_reached)} and CausalTwin's action cost less in {len(cheaper)}."
-        )
-    ties = [case for case in cases if case["winner"] == "tie"]
-    if ties:
-        both_tool = [
-            case
-            for case in ties
-            if "tool change" in case["causaltwin"]["action"] and case["baselines"][main]["blamed"] == "tool_wear"
-        ]
-        lines.append(
-            f"In {len(both_tool)} of the {len(ties)} tie(s) both methods changed the tool: tool wear is one of the "
-            "predictor's inputs, so for a tool change the edited input row matches what really happens."
-        )
     return "\n".join(lines) + "\n"
 
 
@@ -664,9 +551,7 @@ def cloud_block(results: dict[str, dict[str, Any]]) -> str:
 
 BLOCKS: dict[str, Callable[[dict[str, dict[str, Any]]], str]] = {
     "headline": headline_block,
-    "quote": quote_block,
     "benchmark": benchmark_block,
-    "straw_man": straw_man_block,
     "graph": graph_block,
     "intervention": intervention_block,
     "drift": drift_block,

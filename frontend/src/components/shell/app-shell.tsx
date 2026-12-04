@@ -341,7 +341,16 @@ function TopBar({ onDemo, onAssistant }: { onDemo: () => void; onAssistant: () =
         <Button size="sm" variant="outline" onClick={onAssistant} className="border-causal/40 bg-causal/5 text-cyan-200 hover:bg-causal/15">
           <MessageCircleQuestion aria-hidden /> Ask the Twin
         </Button>
-        <span className={cn("flex items-center gap-2 rounded-full border px-2.5 py-1", style.ring)} role="status" aria-live="polite">
+        <span
+          className={cn("flex items-center gap-2 rounded-full border px-2.5 py-1", style.ring)}
+          role="status"
+          aria-live="polite"
+          title={
+            connection === "open"
+              ? undefined
+              : "Waiting for the server. On a free hosting plan it sleeps when unused and takes about a minute to wake up; the page reconnects and reloads its panels by itself."
+          }
+        >
           <span className={cn("size-2 rounded-full", style.color, connection !== "closed" && "status-light")} aria-hidden />
           <span className="text-slate-200">{style.text}</span>
         </span>

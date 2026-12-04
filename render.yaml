@@ -1,5 +1,5 @@
 # Render Blueprint for the CausalTwin backend (the frontend is deployed on Vercel).
-# Step-by-step instructions, plan sizing and the post-deploy checklist: docs/DEPLOYMENT.md
+# Step-by-step instructions and free-plan notes: README.md, section "Putting it online (free plans)".
 services:
   - type: web
     name: causaltwin-backend

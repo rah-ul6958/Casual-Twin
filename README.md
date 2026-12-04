@@ -6,12 +6,12 @@ also runs on a simulated cloud service.**
 
 Hackathon track SNH-AI-01, "CausalTwin: AI That Discovers Why a System Is Failing".
 
-- Live demo: `[live demo link: add after deployment, see docs/DEPLOYMENT.md]`
-- Demo video: `[video link: add after recording, see docs/DEMO_SCRIPT.md]`
+- Live demo: https://casual-twin.vercel.app/ (free hosting: if the backend has been idle, the first load takes about a minute while it wakes up)
+- Demo video: `[video link: add after recording]`
 
 ![CausalTwin Control Room: live sensors, the twin's failure-risk estimate and the simulator ground truth](docs/screenshots/02-control-room.png)
 
-`[GIF placeholder: a 10-second loop of the guided demo, recorded as described in docs/DEMO_SCRIPT.md]`
+`[GIF placeholder: a 10-second loop of the guided demo]`
 
 > **Everything shown is simulated.** The machine is a simulator we built; its physical constants are
 > illustrative and plausible, not taken from a real machine datasheet. Because we built it, we know
@@ -441,7 +441,7 @@ be tested on the twin first.
 ## Scalability
 
 Measured today: one backend process serves many viewers (see "Many simultaneous viewers" above) and
-the container runs within 512 MB (docs/DEPLOYMENT.md).
+the container runs within 512 MB (see "Putting it online").
 
 **One simulation per viewer (built).** Each browser tab sends a random session id
 (`frontend/src/lib/session.ts`), and the backend gives each id its own live simulation, guided demo,
@@ -589,26 +589,89 @@ own simulation), and the frontend with `npm run start` after `npm run build`.
 
 ### Putting it online (free plans)
 
-The backend runs on [Render](https://render.com) from `render.yaml` (free plan) and the frontend on
-[Vercel](https://vercel.com) (free Hobby plan). Both deploy straight from the GitHub repository, and no
-secrets are needed. The short version:
+The backend runs on [Render](https://render.com) (free plan, from `render.yaml`) and the website on
+[Vercel](https://vercel.com) (free Hobby plan). Both build straight from the GitHub repository; no
+secrets are needed. Do the steps in this order: the website needs the backend's address, and the
+backend then needs the website's address. Button names on both sites may change a little over time.
 
-1. Push the repository to GitHub.
-2. Render: **New > Blueprint**, pick the repository; enter `http://localhost:3000` for
-   `CAUSALTWIN_CORS_ORIGINS` for now. Wait for **Live** and copy the backend address.
-3. Vercel: **Add New > Project**, pick the repository, set **Root Directory** to `frontend`, and add
-   `NEXT_PUBLIC_API_URL` (the backend address) and `NEXT_PUBLIC_WS_URL` (the same address with `wss://`
-   and `/ws/stream`). Deploy and copy the frontend address.
-4. Back in Render, set `CAUSALTWIN_CORS_ORIGINS` to the frontend address and save.
-5. Put the frontend address in this README's **Live demo** line at the top.
+**1. Backend on Render**
 
-The free Render plan has 0.1 CPU and sleeps after 15 idle minutes, so the first visit after a pause
-takes about a minute and every computation is slower than on a laptop. Every step, the checks to run
-afterwards, and two faster options for live judging are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+1. Sign up at https://render.com with GitHub.
+2. Click **New +** then **Blueprint**, and pick this repository (if it is not listed, give Render access
+   to it on GitHub). Render reads `render.yaml` and shows one service, `causaltwin-backend`, on the free
+   plan.
+3. When asked, enter `http://localhost:3000` for `CAUSALTWIN_CORS_ORIGINS` (it is replaced in part 3)
+   and leave `CAUSALTWIN_CORS_ORIGIN_REGEX` empty. Click **Apply**.
+4. Wait for the build (it installs everything and trains the models; several minutes). When the service
+   shows **Live**, copy its address, for example `https://causaltwin-backend.onrender.com`.
+5. Check it: open `https://YOUR-BACKEND/health`. It answers `"status":"ok"` (the first time can take
+   about a minute).
 
-## Project documents
+**2. Website on Vercel**
 
-- [Demo script](docs/DEMO_SCRIPT.md), [slides outline](docs/SLIDES_OUTLINE.md), [final audit](docs/FINAL_AUDIT.md), [deployment](docs/DEPLOYMENT.md)
+1. Sign up at https://vercel.com with GitHub, click **Add New...** then **Project**, and import this
+   repository.
+2. Set **Root Directory** to `frontend` (click **Edit**). The framework is detected as Next.js.
+3. Add two **Environment Variables** (no slash at the end):
+
+   | Name | Value |
+   |---|---|
+   | `NEXT_PUBLIC_API_URL` | the backend address, for example `https://causaltwin-backend.onrender.com` |
+   | `NEXT_PUBLIC_WS_URL` | the same address with `wss://` and `/ws/stream`, for example `wss://causaltwin-backend.onrender.com/ws/stream` |
+
+4. Click **Deploy** and copy the website address, for example `https://causaltwin.vercel.app`.
+   These values are built into the website: after changing them, use **Deployments > ... > Redeploy**.
+
+**3. Let the backend accept the website**
+
+In Render, open `causaltwin-backend`, then **Environment** in the left sidebar. Set
+`CAUSALTWIN_CORS_ORIGINS` to the website address exactly (with `https://`, no slash at the end) and
+click **Save Changes**. Render restarts the backend.
+
+**4. Check it**
+
+Open the website. The top bar turns green and says **Live**, and the step counter increases. Then try
+the **Guided demo** (all 8 beats), the **Benchmark** page, the domain selector (**Cloud service** and
+back), **Ask the Twin**, and, after the demo, the **PDF** link on a risk alert in the Control Room.
+Finally, put the website address in the **Live demo** line at the top of this README.
+
+**What to expect on the free plan**
+
+The free backend has 0.1 CPU and 512 MB. Measured on a container of that size: it is ready about 70 s
+after starting and uses about 235 MB with both domains loaded; a recommendation takes 3.5 to 8 s, the
+whole guided demo about a minute. It is slower than a laptop, but everything works.
+
+The free backend **sleeps after 15 minutes without visitors**, and the first visit afterwards waits about
+a minute while it wakes. Meanwhile the top bar says **Connecting** or **Offline - retrying**; leave the
+page open: it reconnects, and panels that could not load reload by themselves.
+
+- **Before you present or record:** open `https://YOUR-BACKEND/health`, wait for `"status":"ok"`, then
+  open the website and keep the tab open.
+- **To keep it awake** (optional): a free uptime monitor, such as UptimeRobot or cron-job.org, can open
+  `https://YOUR-BACKEND/health` every 10 minutes. One service running all month uses about 744 of
+  Render's 750 free hours. Check Render's current terms before relying on this.
+- **Faster for live judging** (optional): switch the Render service to a paid instance for the judging
+  window only (**Settings > Instance Type**, then back to **Free** afterwards), or run everything on a
+  laptop with `docker compose up` and share it with a free Cloudflare quick tunnel
+  (`cloudflared tunnel --url http://localhost:3000` for the website and the same for port 8000, then set
+  the `NEXT_PUBLIC_` and `CAUSALTWIN_CORS_ORIGINS` values in `.env` to the tunnel addresses and run
+  `docker compose up --build`).
+- **Two private simulations at a time** on the free plan (`CAUSALTWIN_MAX_SESSIONS=2` in `render.yaml`);
+  more visitors share one, and the top bar says **Shared**.
+- **Optional language model** for Ask the Twin: add `GROQ_API_KEY` and `CAUSALTWIN_ASSISTANT_MODEL` under
+  **Environment** in Render. Without them it answers from fixed templates.
+
+**If something goes wrong online**
+
+| What you see | Fix |
+|---|---|
+| **Offline - retrying** for more than two minutes, while `/health` works | `NEXT_PUBLIC_WS_URL` is wrong (it needs `wss://` and `/ws/stream`), or the website was not redeployed after changing it. |
+| "Cannot reach the CausalTwin backend" and a CORS error in the browser console | `CAUSALTWIN_CORS_ORIGINS` in Render does not exactly match the website address (check `https://` and that there is no slash at the end). |
+| The Render build fails | Read the build log under **Logs** in Render; `docker build backend` must succeed locally too. |
+| The service restarts with out-of-memory errors | Keep `CAUSALTWIN_DISCOVERY_JOBS=1` (set in `render.yaml`), or use a plan with more memory. |
+
+## Sample data
+
 - Sample data in `backend/data/samples/` is simulated by the spindle simulator (illustrative constants, no ground truth included); regenerate it with `python scripts/generate_samples.py`.
 
 ## Tech stack

@@ -86,7 +86,7 @@ async function requestOnce<T>(path: string, init?: RequestInit, timeoutMs = REQU
     response = await fetch(`${API_URL}${path}`, { cache: "no-store", ...init, headers, signal: controller.signal });
   } catch {
     if (controller.signal.aborted) {
-      throw new ApiError(0, `The backend did not answer within ${Math.round(timeoutMs / 1000)} s. It may be waking up or busy; retry.`);
+      throw new ApiError(0, `The backend did not answer within ${Math.round(timeoutMs / 1000)} s. It may be waking up (about a minute on a free server) or busy; this panel reloads by itself when the server is back, or press Retry.`);
     }
     throw new ApiError(0, `Cannot reach the CausalTwin backend at ${API_URL}. Is it running?`);
   } finally {

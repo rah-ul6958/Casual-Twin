@@ -43,6 +43,24 @@ test("every page explains a backend outage instead of going blank", async ({ pag
   expect(errors).toEqual([]);
 });
 
+test("panels that failed while the server was asleep reload by themselves when it wakes up", async ({ page }) => {
+  // A free hosting plan puts the backend to sleep; the first visit then finds it unreachable for a while.
+  let asleep = true;
+  await page.route(`${API}/**`, (route) => (asleep ? route.abort("connectionrefused") : route.continue()));
+  await page.routeWebSocket(/\/ws\/stream/, (socket) => {
+    if (asleep) socket.close();
+    else socket.connectToServer();
+  });
+  await page.goto("/advisor");
+  await expect(page.getByRole("alert").filter({ hasText: /Cannot reach the CausalTwin backend/ }).first()).toBeVisible({
+    timeout: 15_000,
+  });
+  asleep = false; // the server is up: nobody presses Retry
+  await expect(connectionStatus(page)).toHaveText("Live", { timeout: 30_000 });
+  await expect(page.getByTestId("recommendation-headline")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("alert").filter({ hasText: /Cannot reach the CausalTwin backend/ })).toHaveCount(0);
+});
+
 test("the live stream reconnects after the WebSocket drops", async ({ page }) => {
   let connections = 0;
   await page.routeWebSocket(/\/ws\/stream/, (socket) => {
